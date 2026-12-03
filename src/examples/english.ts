@@ -22,7 +22,7 @@ export const EXAMPLE_EN: Record<string, { label: string; lesson: string }> = {
   mux2: {
     label: 'MUX 2:1 from gates: a glitch (WK5)',
     lesson:
-      "The demonstration from WK5: f = S0'·I0 + S0·I1 from gates, every Tp = 1. Click S0 (from 1 to 0): the inverter lags by one Tp, and meanwhile both AND gates give 0, so F drops to 0 for a moment although the function should stay 1. The timing diagram marks the glitch and measures it.",
+      "The demonstration from WK5: f = S0'·I0 + S0·I1 from gates, every Tp = 1. Click S0 (from 1 to 0): the inverter lags by one Tp, and meanwhile both AND gates give 0, so F drops to 0 for a moment although the function should stay 1. The timing diagram marks the glitch and measures it. Why it happens and how to fix it: the \"Hazard analysis\" tab next to the timing diagram.",
   },
   mux2fix: {
     label: 'MUX 2:1 with a consensus term',

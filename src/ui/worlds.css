@@ -2,12 +2,24 @@
 .worlds {
   flex-shrink: 0;
   display: flex;
-  gap: 4px;
+  align-items: center;
+  gap: 8px;
   padding: 0 12px;
   border-bottom: 1px solid var(--line);
   background: var(--panel);
+}
+
+.worlds-list {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 4px;
   overflow-x: auto;
   scrollbar-width: none;
+}
+
+.worlds-list::-webkit-scrollbar {
+  display: none;
 }
 
 .worlds .world {
@@ -807,13 +819,7 @@
 }
 
 .worlds-lang {
-  margin-inline-start: auto;
-  align-self: center;
-  padding-inline-start: 12px;
-  /* stays in view at the end of the row when the worlds scroll sideways on a phone */
-  position: sticky;
-  inset-inline-end: 0;
-  background: var(--panel);
+  flex-shrink: 0;
 }
 
 /* formulas are left to right and sit at the start of the line: the right in Hebrew, the left in English */

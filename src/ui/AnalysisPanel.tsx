@@ -16,7 +16,7 @@ import { structureSignature, useSimStore } from '../store/simStore';
 import { useTimingStore } from '../store/timingStore';
 import { KarnaughMap } from './KarnaughMap';
 import type { MapGroup } from './KarnaughMap';
-import { isEnglish, textDir, tr } from '../i18n/lang';
+import { textDir, tr } from '../i18n/lang';
 
 const TERM_COLORS = ['#4ea1ff', '#f2c94c', '#d4506e', '#a77bff', '#3fd0d0', '#ff9f43'];
 const PATH_COLORS = ['#4ea1ff', '#f2c94c'];
@@ -204,35 +204,47 @@ export function AnalysisPanel() {
                   onMouseEnter={() => setSelected(key(h))}
                   onFocus={() => setSelected(key(h))}
                 >
-                  {isEnglish() ? (
-                    <p>
-                      <b>{h.kind} hazard</b> when <bdi>{vars[h.variable]}</bdi> changes with{' '}
-                      <bdi>{fixedOthers(vars, h.minterms[0], h.variable)}</bdi> (minterms {h.minterms[0]} and{' '}
-                      {h.minterms[1]}). Each is covered by a different term, <bdi>{a}</bdi> and <bdi>{b}</bdi>, and no
-                      term covers both:{' '}
-                      {sop
-                        ? 'one turns off before the other turns on, and the output drops to 0 for a moment'
-                        : 'one rises before the other falls, and the output jumps to 1 for a moment'}
-                      .
-                    </p>
-                  ) : (
-                    <p>
-                      <b>{h.kind} hazard</b> כש-<bdi>{vars[h.variable]}</bdi> משתנה, כש-
-                      <bdi>{fixedOthers(vars, h.minterms[0], h.variable)}</bdi> (מינטרמים{' '}
-                      {h.minterms[0]} ו-
-                      {h.minterms[1]}). כל אחד מהם מכוסה במונח אחר, <bdi>{a}</bdi> ו-<bdi>{b}</bdi>,
-                      ואין מונח שמכסה את שניהם:{' '}
-                      {sop
-                        ? 'אחד נכבה לפני שהשני נדלק, והיציאה יורדת ל-0 לרגע'
-                        : 'אחד עולה לפני שהשני יורד, והיציאה קופצת ל-1 לרגע'}
-                      .
-                    </p>
-                  )}
                   <p>
-                    {tr('התיקון: מונח הקונצנזוס', 'The fix: the consensus term')}{' '}
-                    <bdi className="term">{termText(h.consensus)}</bdi>
-                    {tr(', שמכסה את שניהם.', ', which covers both.')}
+                    <b>{h.kind} hazard</b>: <bdi>{vars[h.variable]}</bdi>{' '}
+                    {tr('משתנה כש-', 'changes with ')}
+                    <bdi>{fixedOthers(vars, h.minterms[0], h.variable)}</bdi>
                   </p>
+                  {/* the explanation in four short steps (usability test: "the hazard explanations are not clear enough") */}
+                  <ol className="finding-steps">
+                    <li>
+                      {tr('לפני השינוי ואחריו היציאה צריכה להיות ', 'Before and after the change the output should be ')}
+                      <b>{sop ? 1 : 0}</b>
+                      {tr(' (התאים ', ' (cells ')}
+                      {h.minterms[0]}
+                      {tr(' ו-', ' and ')}
+                      {h.minterms[1]}
+                      {tr(' במפה).', ' on the map).')}
+                    </li>
+                    <li>
+                      {tr('לפני השינוי ', 'Before the change ')}
+                      <bdi className="term">{a}</bdi>
+                      {tr(' מחזיק אותה, ואחריו ', ' holds it, and after it ')}
+                      <bdi className="term">{b}</bdi>
+                      {tr('. אין מונח אחד שמחזיק אותה בשני המצבים.', '. No single term holds it in both.')}
+                    </li>
+                    <li>
+                      {tr(
+                        `${vars[h.variable]} ו-${vars[h.variable]}' לא מתחלפים באותו רגע (המהפך מוסיף Tp), ולכן לרגע `,
+                        `${vars[h.variable]} and ${vars[h.variable]}' do not switch at the same moment (the inverter adds a Tp), so for a moment `,
+                      )}
+                      {sop
+                        ? tr('שני המונחים 0, והיציאה יורדת ל-0: ריצוד.', 'both terms are 0, and the output drops to 0: a glitch.')
+                        : tr('שני המונחים 1, והיציאה קופצת ל-1: ריצוד.', 'both terms are 1, and the output jumps to 1: a glitch.')}
+                    </li>
+                    <li>
+                      {tr('התיקון: מונח הקונצנזוס ', 'The fix: the consensus term ')}
+                      <bdi className="term">{termText(h.consensus)}</bdi>
+                      {tr(
+                        ', שמכסה את שני התאים ומחזיק את היציאה בזמן המעבר.',
+                        ', which covers both cells and holds the output during the change.',
+                      )}
+                    </li>
+                  </ol>
                   <div className="finding-actions">
                     <button type="button" onClick={() => demo(demoStart(h), h.variable)}>
                       {tr('הדגמה', 'Demo')}

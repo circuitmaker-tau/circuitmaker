@@ -3,7 +3,7 @@
  * in two ways and see whether they are the same function. When they are not,
  * the rows of the truth table where they differ are the counterexample.
  */
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { assignment, compareFunctions } from '../analysis/equivalence';
 import type { ComparedRow } from '../analysis/equivalence';
 import { parseFunction } from '../analysis/expression';
@@ -14,6 +14,7 @@ import type { Value } from '../analysis/minimize';
 import { useCircuitStore } from '../store/circuitStore';
 import { WorldNav } from './WorldNav';
 import { tr } from '../i18n/lang';
+import { SymbolKeys } from './SymbolKeys';
 
 /** Pairs from the Boolean algebra of the course: laws, and one common mistake. */
 const PAIRS: { label: [string, string]; a: string; b: string }[] = [
@@ -97,6 +98,8 @@ function Form({ title, fn, onOpen }: { title: string; fn: ParsedFunction; onOpen
 
 export function ExpressionsWorld({ onHome, onHelp }: { onHome: () => void; onHelp: () => void }) {
   const [a, setA] = useState(PAIRS[0].a);
+  const fieldA = useRef<HTMLInputElement>(null);
+  const fieldB = useRef<HTMLInputElement>(null);
   const [b, setB] = useState(PAIRS[0].b);
   const filled = a.trim() !== '' && b.trim() !== '';
   const result = filled ? compareFunctions(a, b) : null;
@@ -169,9 +172,11 @@ export function ExpressionsWorld({ onHome, onHelp }: { onHome: () => void; onHel
                 autoComplete="off"
                 value={a}
                 onChange={(e) => setA(e.target.value)}
+                ref={fieldA}
                 aria-invalid={errorA ? true : undefined}
                 aria-describedby="expr-error-a"
               />
+              <SymbolKeys field={fieldA} onChange={setA} />
               <p id="expr-error-a" className="expr-error">
                 {errorA}
               </p>
@@ -185,9 +190,11 @@ export function ExpressionsWorld({ onHome, onHelp }: { onHome: () => void; onHel
                 autoComplete="off"
                 value={b}
                 onChange={(e) => setB(e.target.value)}
+                ref={fieldB}
                 aria-invalid={errorB || (errorBoth && !errorBoth.ok) ? true : undefined}
                 aria-describedby="expr-error-b"
               />
+              <SymbolKeys field={fieldB} onChange={setB} />
               <p id="expr-error-b" className="expr-error">
                 {errorB ?? (errorBoth && !errorBoth.ok ? errorBoth.error : null)}
               </p>

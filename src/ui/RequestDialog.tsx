@@ -11,6 +11,7 @@ import type { Method } from '../analysis/request';
 import { readFunctions } from '../analysis/romPla';
 import { useCircuitStore } from '../store/circuitStore';
 import { textDir, tr } from '../i18n/lang';
+import { SymbolKeys } from './SymbolKeys';
 
 const OWN = 'own';
 
@@ -18,8 +19,9 @@ export function RequestDialog({ open, onClose }: { open: boolean; onClose: () =>
   const dialog = useRef<HTMLDialogElement>(null);
   const [what, setWhat] = useState(PRESETS[0].id);
   const [text, setText] = useState(PRESETS[0].text);
-  const [method, setMethod] = useState<Method>('nand');
+  const [method, setMethod] = useState<Method>('sop');
   const [fanIn, setFanIn] = useState(2);
+  const field = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     const d = dialog.current;
@@ -127,8 +129,16 @@ export function RequestDialog({ open, onClose }: { open: boolean; onClose: () =>
               setText(e.target.value);
               setWhat(OWN);
             }}
+            ref={field}
           />
         </label>
+        <SymbolKeys
+          field={field}
+          onChange={(value) => {
+            setText(value);
+            setWhat(OWN);
+          }}
+        />
 
         <div className="request-preview" aria-live="polite">
           {!read.ok ? (

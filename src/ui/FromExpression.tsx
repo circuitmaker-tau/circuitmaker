@@ -11,6 +11,7 @@ import { circuitFromFunction, describe, formFor } from '../analysis/fromFunction
 import type { BuildMode } from '../analysis/fromFunction';
 import { useCircuitStore } from '../store/circuitStore';
 import { textDir, tr } from '../i18n/lang';
+import { SymbolKeys } from './SymbolKeys';
 
 const EXAMPLES = [
   "F = X0X1 + X1'X2",
@@ -33,6 +34,7 @@ const dontCares = (fn: ParsedFunction) => fn.table.flatMap((v, m) => (v === 'd' 
 export function FromExpression({ open, onClose }: { open: boolean; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [text, setText] = useState(EXAMPLES[0]);
+  const field = useRef<HTMLInputElement>(null);
   const [mode, setMode] = useState<BuildMode>('written');
 
   useEffect(() => {
@@ -90,8 +92,10 @@ export function FromExpression({ open, onClose }: { open: boolean; onClose: () =
             value={text}
             onChange={(e) => setText(e.target.value)}
             aria-describedby="from-expression-help"
+            ref={field}
           />
         </label>
+        <SymbolKeys field={field} onChange={setText} />
         <p id="from-expression-help" className="hint">
           {tr(
             "כמו בקורס: X1' הוא NOT, AB הוא AND, + הוא OR, ⊕ או ^ הוא XOR, ואפשר סוגריים. או רשימת מינטרמים: Σ(3,4,5,7) + d(…), או מקסטרמים: Π(…).",

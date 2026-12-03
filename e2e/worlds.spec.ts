@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { button, lamp, node } from './helpers';
+import { button, lamp, menuAction, node } from './helpers';
 
 test('the worlds menu leads to Boolean expressions, which finds a counterexample', async ({
   page,
@@ -127,7 +127,7 @@ test('ROM and PLA: burn the OR array, then a PLA with too many products', async 
 
 test('request a circuit: a half adder from NAND gates only, checked before it loads', async ({ page }) => {
   await page.goto('./#/editor');
-  await button(page, 'בקשת מעגל').click();
+  await menuAction(page, 'בקשת מעגל');
   await page.getByLabel('בנה').selectOption({ label: 'חצי מסכם' });
   await page.getByLabel('בעזרת').selectOption({ label: 'שערי NAND בלבד' });
   await expect(page.locator('.request-dialog .request-ok')).toContainText('נכון בכל 4 השורות');
@@ -143,7 +143,7 @@ test('request a circuit: a half adder from NAND gates only, checked before it lo
   await expect(lamp(page, 'Cout')).toHaveText('1');
 
   // a request that cannot be built says why, and cannot be confirmed
-  await button(page, 'בקשת מעגל').click();
+  await menuAction(page, 'בקשת מעגל');
   await page.getByLabel('בעזרת').selectOption({ label: 'מפענח ושערי OR' });
   await page.getByLabel(/ביטוי לכל יציאה/).fill('F = ABCD');
   await expect(page.locator('.request-dialog .request-error')).toContainText('2 או 3 משתנים');

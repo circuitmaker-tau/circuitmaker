@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { button, lamp, node, openExample } from './helpers';
+import { button, lamp, menuAction, node, openExample } from './helpers';
 
 /** Draw a wire from an output port to an input port. */
 async function wire(page: Page, from: [string, string], to: [string, string]) {
@@ -25,7 +25,7 @@ test('save a MUX 2:1 built from gates as a block, use it, and look inside', asyn
   await expect(page.locator('.palette-mine')).toContainText('MUX2g');
 
   // a new circuit keeps the block in the palette
-  await button(page, 'מעגל חדש').click();
+  await menuAction(page, 'מעגל חדש');
   await page.locator('.palette-mine .palette-item', { hasText: 'MUX2g' }).click();
   for (const t of ['מתג', 'מתג', 'מתג', 'נורה']) await button(page, t).click();
   await page.locator('.react-flow__controls-fitview').click();

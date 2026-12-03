@@ -4,6 +4,7 @@ import { SPEEDS, useSimStore } from '../store/simStore';
 import type { Speed } from '../store/simStore';
 import { useCircuitStore } from '../store/circuitStore';
 import { textDir, tr } from '../i18n/lang';
+import { useScrollHint } from './useScrollHint';
 
 const SPEED_LABEL: Record<Speed, string> = {
   0.25: '×0.25',
@@ -27,6 +28,7 @@ export function SimControls() {
   const { setStopAt, setStopEachCycle } = useSimStore.getState();
   // what is being typed (shown as is while the field has focus), else the breakpoint itself
   const [draft, setDraft] = useState<string | null>(null);
+  const bar = useScrollHint<HTMLDivElement>();
   const typed = draft ?? (stopAt === null ? '' : String(stopAt / 10));
 
   // idle: nothing will ever happen; quiet: only clock ticks are left
@@ -35,7 +37,7 @@ export function SimControls() {
   const time = sim ? (sim.now / 10).toFixed(1) : '0.0';
 
   return (
-    <div className="sim-controls" role="toolbar" aria-label={tr('הרצת הסימולציה', 'Running the simulation')} dir={textDir()}>
+    <div className="sim-controls scroll-hint" ref={bar} role="toolbar" aria-label={tr('הרצת הסימולציה', 'Running the simulation')} dir={textDir()}>
       <span className="sim-time" aria-live="off">
         t = <bdi>{time}</bdi>
         {unit !== 'none' && ` ${unit}`}
@@ -49,14 +51,30 @@ export function SimControls() {
               ? tr('במנוחה', 'at rest')
               : tr('בהשהיה', 'paused')}
       </span>
+      {/* the main control: a play or pause symbol as on any player (usability test) */}
       {playing ? (
-        <button type="button" onClick={pause}>
+        <button type="button" className="sim-play" onClick={pause}>
+          <span className="sim-play-icon" aria-hidden="true">
+            ❚❚
+          </span>
           {tr('עצירה', 'Pause')}
         </button>
       ) : (
-        <button type="button" onClick={play} disabled={idle}>
+        <button
+          type="button"
+          className="sim-play"
+          onClick={play}
+          disabled={idle}
+          title={idle ? tr('אין מה להריץ: לחצו על מתג כדי להתחיל', 'Nothing to run: click a switch to start') : undefined}
+        >
+          <span className="sim-play-icon" aria-hidden="true">
+            ▶
+          </span>
           {sim && sim.now > 0 ? tr('המשך', 'Resume') : tr('הפעלה', 'Play')}
         </button>
+      )}
+      {idle && period === 0 && (
+        <span className="sim-hint">{tr('לחצו על מתג כדי להתחיל', 'Click a switch to start')}</span>
       )}
       <button type="button" onClick={step} disabled={idle}>
         {tr('צעד', 'Step')}

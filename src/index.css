@@ -129,10 +129,6 @@ html[lang='en'] .topbar .actions button {
   white-space: nowrap;
 }
 
-html[lang='en'] .topbar .actions select.examples {
-  max-width: 220px;
-}
-
 /* undo and redo: a symbol, with the name in the tooltip and for screen readers */
 .topbar .actions button.icon {
   min-width: 36px;
@@ -923,6 +919,8 @@ button:disabled:hover {
   .topbar .actions > * {
     flex-shrink: 0;
   }
+
+
 
   .footer {
     display: none;
@@ -1977,4 +1975,196 @@ button:disabled:hover {
 
 .exercise-notes .is-warn span {
   color: var(--sig-x);
+}
+
+/* a row that scrolls sideways fades out where more is hidden (useScrollHint) */
+.scroll-hint {
+  --fade: 56px;
+}
+
+html[dir='rtl'] .scroll-hint[data-more-end]:not([data-more-start]),
+html[dir='ltr'] .scroll-hint[data-more-start]:not([data-more-end]) {
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--fade));
+}
+
+html[dir='rtl'] .scroll-hint[data-more-start]:not([data-more-end]),
+html[dir='ltr'] .scroll-hint[data-more-end]:not([data-more-start]) {
+  mask-image: linear-gradient(to left, transparent 0, #000 var(--fade));
+}
+
+.scroll-hint[data-more-start][data-more-end] {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--fade),
+    #000 calc(100% - var(--fade)),
+    transparent 100%
+  );
+}
+
+/* the course examples are where most people start, so the menu stands out */
+.topbar select.examples {
+  border-color: var(--fg);
+  font-weight: 600;
+  max-width: 220px;
+}
+
+/* menus in the toolbar */
+.menu-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.menu-button[aria-expanded='true'] {
+  border-color: var(--fg);
+  background: var(--accent-soft);
+}
+
+.menu-caret {
+  font-size: 0.75em;
+  color: var(--muted);
+}
+
+.menu-list {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+  max-width: calc(100vw - 16px);
+  padding: 4px;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.menu-list [role='menuitem'] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: start;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: transparent;
+}
+
+.menu-list [role='menuitem']:hover,
+.menu-list [role='menuitem']:focus-visible {
+  background: var(--accent-soft);
+  outline: none;
+}
+
+.menu-list small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* play and pause: the main control of the run, with the usual symbols */
+.sim-controls .sim-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  border-color: var(--fg);
+}
+
+.sim-controls .sim-play:not(:disabled) {
+  color: var(--bg);
+  background: var(--fg);
+}
+
+.sim-controls .sim-play:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.sim-play-icon {
+  font-size: 0.8em;
+  letter-spacing: -0.1em;
+}
+
+/* in a right-to-left row the play triangle still points right, as on every player */
+.sim-play-icon {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.sim-hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* the symbol buttons under an expression field */
+.symbol-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+  direction: ltr;
+  justify-content: flex-start;
+}
+
+html[dir='rtl'] .symbol-keys {
+  justify-content: flex-end;
+}
+
+.symbol-keys button {
+  min-width: 36px;
+  padding: 4px 8px;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+}
+
+.label-short {
+  display: none;
+}
+
+/* on a phone the whole toolbar fits in one row: the examples menu takes what is left */
+@media (max-width: 760px) {
+  .topbar .actions {
+    overflow-x: visible;
+    gap: 6px;
+  }
+
+  .topbar .actions select.examples {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .topbar .actions button.icon {
+    min-width: 32px;
+    padding-inline: 6px;
+  }
+
+  .topbar .actions > button,
+  .menu-button {
+    padding-inline: 8px;
+  }
+
+  .label-long {
+    display: none;
+  }
+
+  .label-short {
+    display: inline;
+  }
+}
+
+/* the hazard explanation, step by step */
+.finding-steps {
+  margin: 6px 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 4px;
+  line-height: 1.5;
+}
+
+.finding-steps .term {
+  font-family: var(--mono);
 }

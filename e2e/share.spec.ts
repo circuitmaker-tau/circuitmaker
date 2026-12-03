@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { button, lamp, node, openExample } from './helpers';
+import { button, lamp, menuAction, node, openExample } from './helpers';
 
 test('share a circuit with a task as a link, and open it in another browser', async ({ page, browser }) => {
   await openExample(page, 'mux2');
   await page.getByLabel('שם המעגל').fill('המשימה של דנה');
-  await button(page, 'שיתוף').click();
+  await menuAction(page, 'שיתוף');
   await page.getByLabel('הסבר או משימה למי שפותח (לא חובה)').fill('שנו את S0 ומדדו את משך הריצוד');
   const field = page.getByLabel('הקישור', { exact: true });
   await expect(field).toHaveValue(/#\/editor\?c=[A-Za-z0-9_-]+$/);
