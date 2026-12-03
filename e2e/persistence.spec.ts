@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openExample } from './helpers';
+import { menuAction, openExample } from './helpers';
 
 test('the circuit is saved in the browser and comes back after a reload', async ({ page }) => {
   await openExample(page, 'ripple');
@@ -14,9 +14,9 @@ test('the circuit is saved in the browser and comes back after a reload', async 
 test('export gives a JSON file that import reads back', async ({ page }) => {
   await openExample(page, 'counter');
   const download = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'ייצוא JSON' }).click();
+  await menuAction(page, 'ייצוא JSON');
   const file = await (await download).path();
-  await page.getByRole('button', { name: 'מעגל חדש' }).click();
+  await menuAction(page, 'מעגל חדש');
   await expect(page.locator('.react-flow__node')).toHaveCount(0);
   await page.locator('input[type=file]').setInputFiles(file!);
   await expect(page.locator('.react-flow__node')).toHaveCount(7);

@@ -344,7 +344,7 @@ export function wirePath(points: Point[], hops: Point[] = []): string {
  * First spot on a coarse grid where a new component does not touch any
  * existing one (with a margin), scanning left to right, top to bottom.
  */
-export function findFreeSpot(circuit: Circuit, newcomer: Component, margin = 24): Point {
+export function findFreeSpot(circuit: Circuit, newcomer: Component, margin = 24, near?: Point): Point {
   const size = nodeLayout(newcomer);
   const boxes = circuit.components.map(boxOf);
   const free = (x: number, y: number) =>
@@ -355,6 +355,28 @@ export function findFreeSpot(circuit: Circuit, newcomer: Component, margin = 24)
         y + size.height + margin <= b.y1 ||
         y >= b.y2 + margin,
     );
+  if (near) {
+    // the free spot closest to where the person is looking (the middle of the view), on a 20px grid
+    const cx = Math.round((near.x - size.width / 2) / 20) * 20;
+    const cy = Math.round((near.y - size.height / 2) / 20) * 20;
+    for (let ring = 0; ring <= 30; ring++) {
+      let best: Point | null = null;
+      let bestD = Infinity;
+      for (let i = -ring; i <= ring; i++) {
+        for (let j = -ring; j <= ring; j++) {
+          if (Math.max(Math.abs(i), Math.abs(j)) !== ring) continue;
+          const x = cx + i * 40;
+          const y = cy + j * 40;
+          const d = i * i + j * j;
+          if (d < bestD && free(x, y)) {
+            best = { x, y };
+            bestD = d;
+          }
+        }
+      }
+      if (best) return best;
+    }
+  }
   for (let row = 0; row < 40; row++) {
     for (let col = 0; col < 8; col++) {
       const x = 40 + col * 160;

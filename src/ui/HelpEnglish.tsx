@@ -121,9 +121,10 @@ export function HelpBodyEn() {
             after it) change.
           </li>
           <li>
-            <b>Pause and resume</b>; <b>Step</b> jumps to the next change; <b>Skip to end</b> runs
-            until every change on its way has arrived; <b>Cycle</b> (when there is a clock) moves
-            one clock cycle ahead; <b>Reset time</b> goes back to t = 0.
+            <b>▶ Play</b> and <b>❚❚ Pause</b>. A circuit without a clock has nothing to run until
+            you click a switch; <b>Step</b> jumps to the next change; <b>Skip to end</b> runs until
+            every change on its way has arrived; <b>Cycle</b> (when there is a clock) moves one
+            clock cycle ahead; <b>Reset time</b> goes back to t = 0.
           </li>
           <li>
             <b>Breakpoints:</b> write a time in &quot;Stop at t =&quot;, and the run (and &quot;Skip
@@ -184,10 +185,10 @@ export function HelpBodyEn() {
             necessarily what is built in the circuit.
           </li>
           <li>
-            <b>From expression</b> (in the top bar): write a function as in the course, e.g. F =
-            X0X1 + X1&apos;X2, Z = (A&apos; + B)(B&apos; + C) or F(A,B,C,D) = Σ(2,3,4,5,10,11,15) +
-            d(14). A prime is NOT, juxtaposition is AND, + is OR, ⊕ or ^ is XOR. Π(…) for maxterms
-            and a range like d(10–15) work too.
+            <b>From expression</b> (in the &quot;Build for me&quot; menu of the top bar): write a
+            function as in the course, e.g. F = X0X1 + X1&apos;X2, Z = (A&apos; + B)(B&apos; + C) or
+            F(A,B,C,D) = Σ(2,3,4,5,10,11,15) + d(14). A prime is NOT, juxtaposition is AND, + is OR,
+            ⊕ or ^ is XOR. Π(…) for maxterms and a range like d(10–15) work too.
           </li>
           <li>
             Choose how to build it: as written (a gate for every operation, so the hazards are those
@@ -196,7 +197,7 @@ export function HelpBodyEn() {
             current one, and Ctrl+Z brings it back.
           </li>
           <li>
-            <b>Request a circuit</b> (in the top bar): fill in a sentence, &quot;Build [a full
+            <b>Request a circuit</b> (in the same menu): fill in a sentence, &quot;Build [a full
             adder, a half adder, majority of 3, a comparison, or a function of your own] with
             [AND/OR/NOT, NAND only, NOR only, a MUX and an inverter, MUX 2:1 only, a decoder and OR]
             with fan-in up to [2, 3, 4]&quot;. The circuit is built by the course&apos;s method
@@ -551,12 +552,13 @@ export function HelpBodyEn() {
           </li>
           <li>
             Browser data can be cleared. To keep a circuit for good, or to move it to another
-            computer, use <b>Export JSON</b> and <b>Import JSON</b>.
+            computer, use <b>Export JSON</b> and <b>Import JSON</b>, in the <b>File</b> menu of the
+            top bar.
           </li>
           <li>
-            <b>Share</b> gives a link with the circuit inside it, and you can add an explanation or
-            a task that whoever opens it will see. They get a copy; if they had another circuit
-            open, Ctrl+Z brings it back.
+            <b>Share</b> (in the same menu) gives a link with the circuit inside it, and you can add
+            an explanation or a task that whoever opens it will see. They get a copy; if they had
+            another circuit open, Ctrl+Z brings it back.
           </li>
           <li>
             The app can be installed: on a phone, &quot;Add to Home Screen&quot; in the

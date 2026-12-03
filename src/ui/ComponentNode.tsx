@@ -235,7 +235,7 @@ export function ComponentNode({ data, selected }: NodeProps<ComponentFlowNode>) 
           {c.type === 'INPUT' ? (
             <button
               type="button"
-              className={`cm-switch nodrag ${value === 1 ? 'is-on' : 'is-off'}`}
+              className={`cm-switch ${value === 1 ? 'is-on' : 'is-off'}`}
               aria-label={tr(`מתג ${c.id}, ערך ${value}`, `Switch ${c.id}, value ${value}`)}
               onClick={() => flip(c.id)}
             >

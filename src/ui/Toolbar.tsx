@@ -7,6 +7,8 @@ import { useCircuitStore } from '../store/circuitStore';
 import { FromExpression } from './FromExpression';
 import { RequestDialog } from './RequestDialog';
 import { ShareDialog } from './ShareDialog';
+import { Menu } from './Menu';
+import { useScrollHint } from './useScrollHint';
 import { tr } from '../i18n/lang';
 
 const statusText = (s: SaveStatus) =>
@@ -30,6 +32,7 @@ export function Toolbar({ onHome, onHelp }: ToolbarProps) {
   const { newCircuit, loadCircuit, renameCircuit, showMessage, undo, redo } =
     useCircuitStore.getState();
   const fileInput = useRef<HTMLInputElement>(null);
+  const actions = useScrollHint<HTMLDivElement>();
   const [fromExpression, setFromExpression] = useState(false);
   const [sharing, setSharing] = useState(false);
   const [requesting, setRequesting] = useState(false);
@@ -70,7 +73,7 @@ export function Toolbar({ onHome, onHelp }: ToolbarProps) {
       <span className="save-status" role="status" data-status={saveStatus}>
         {statusText(saveStatus)}
       </span>
-      <div className="actions">
+      <div className="actions scroll-hint" ref={actions}>
         <button
           type="button"
           className="icon"
@@ -90,23 +93,6 @@ export function Toolbar({ onHome, onHelp }: ToolbarProps) {
           title={tr('ביצוע מחדש (Ctrl+Shift+Z)', 'Redo (Ctrl+Shift+Z)')}
         >
           ↷
-        </button>
-        <button type="button" onClick={newCircuit}>
-          {tr('מעגל חדש', 'New circuit')}
-        </button>
-        <button
-          type="button"
-          onClick={() => setFromExpression(true)}
-          title={tr('בניית מעגל מביטוי בוליאני או מרשימת מינטרמים', 'Build a circuit from a Boolean expression or a list of minterms')}
-        >
-          {tr('מעגל מביטוי', 'From expression')}
-        </button>
-        <button
-          type="button"
-          onClick={() => setRequesting(true)}
-          title={tr('בנה [מה] בעזרת [אילו רכיבים] עם [מגבלות]: מעגל לפי תבנית', 'Build [what] using [which parts] with [limits]: a circuit from a template')}
-        >
-          {tr('בקשת מעגל', 'Request a circuit')}
         </button>
         <select
           className="examples"
@@ -130,19 +116,43 @@ export function Toolbar({ onHome, onHelp }: ToolbarProps) {
             </optgroup>
           ))}
         </select>
-        <button type="button" onClick={() => fileInput.current?.click()}>
-          {tr('ייבוא JSON', 'Import JSON')}
-        </button>
-        <button type="button" onClick={() => downloadCircuit(useCircuitStore.getState().circuit)}>
-          {tr('ייצוא JSON', 'Export JSON')}
-        </button>
-        <button
-          type="button"
-          onClick={() => setSharing(true)}
-          title={tr('קישור שפותח את המעגל הזה אצל מישהו אחר', 'A link that opens this circuit for someone else')}
-        >
-          {tr('שיתוף', 'Share')}
-        </button>
+        <Menu
+          label={tr('קובץ', 'File')}
+          items={[
+            { label: tr('מעגל חדש', 'New circuit'), onSelect: newCircuit },
+            {
+              label: tr('ייבוא JSON', 'Import JSON'),
+              hint: tr('פתיחת מעגל מקובץ', 'Open a circuit from a file'),
+              onSelect: () => fileInput.current?.click(),
+            },
+            {
+              label: tr('ייצוא JSON', 'Export JSON'),
+              hint: tr('שמירת המעגל לקובץ', 'Save the circuit to a file'),
+              onSelect: () => downloadCircuit(useCircuitStore.getState().circuit),
+            },
+            {
+              label: tr('שיתוף', 'Share'),
+              hint: tr('קישור שפותח את המעגל אצל מישהו אחר', 'A link that opens the circuit for someone else'),
+              onSelect: () => setSharing(true),
+            },
+          ]}
+        />
+        <Menu
+          label={tr('בנייה אוטומטית', 'Build for me')}
+          short={tr('בנייה', 'Build')}
+          items={[
+            {
+              label: tr('מעגל מביטוי', 'From expression'),
+              hint: tr('ביטוי בוליאני או רשימת מינטרמים', 'A Boolean expression or a list of minterms'),
+              onSelect: () => setFromExpression(true),
+            },
+            {
+              label: tr('בקשת מעגל', 'Request a circuit'),
+              hint: tr('בנה [מה] בעזרת [אילו רכיבים] עם [מגבלות]', 'Build [what] using [which parts] with [limits]'),
+              onSelect: () => setRequesting(true),
+            },
+          ]}
+        />
         <button type="button" onClick={onHelp} title={tr('מדריך למשתמש', 'User guide')}>
           {tr('עזרה', 'Help')}
         </button>

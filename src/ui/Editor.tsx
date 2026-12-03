@@ -187,15 +187,22 @@ export function Editor() {
     event.dataTransfer.dropEffect = 'move';
   };
 
-  // a click in the palette puts the component in the first free spot
+  // a click in the palette puts the component in the free spot closest to the middle of the view,
+  // so it shows up where the person is looking and the view does not move (usability test)
+  const viewCenter = () => {
+    const box = document.querySelector('.canvas')?.getBoundingClientRect();
+    return box ? screenToFlowPosition({ x: box.left + box.width / 2, y: box.top + box.height / 2 }) : undefined;
+  };
   const onPaletteAdd = (type: ComponentType) => {
-    addComponent(type, findFreeSpot(circuit, createComponent(type, 'new')));
+    addComponent(type, findFreeSpot(circuit, createComponent(type, 'new'), 24, viewCenter()));
     setSheet('none');
   };
   const onPaletteAddBlock = (name: string) => {
     const def = circuit.blocks?.find((b) => b.name === name);
     if (!def) return;
-    useCircuitStore.getState().addBlock(name, findFreeSpot(circuit, blockInstance(def, 'new', { x: 0, y: 0 })));
+    useCircuitStore
+      .getState()
+      .addBlock(name, findFreeSpot(circuit, blockInstance(def, 'new', { x: 0, y: 0 }), 24, viewCenter()));
     setSheet('none');
   };
 
@@ -287,6 +294,9 @@ export function Editor() {
               snapGrid={[10, 10]}
               fitView
               minZoom={0.2}
+              autoPanSpeed={6}
+              // a tap on a switch flips it, a drag (on the switch too) moves it
+              nodeDragThreshold={4}
             >
               <Background gap={20} color="#2a2a30" />
               <Controls showInteractive={false}>

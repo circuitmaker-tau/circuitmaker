@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { button, lamp, node, openExample } from './helpers';
+import { button, lamp, menuAction, node, openExample } from './helpers';
 
 test('the truth table lists every row, and a click on a row sets the switches', async ({ page }) => {
   await openExample(page, 'mux2');
@@ -16,7 +16,7 @@ test('the truth table lists every row, and a click on a row sets the switches', 
 
 test('a circuit is built from an expression, and undo brings the old one back', async ({ page }) => {
   await openExample(page, 'mux2');
-  await button(page, 'מעגל מביטוי').click();
+  await menuAction(page, 'מעגל מביטוי');
   const input = page.getByLabel('הפונקציה');
   await input.fill('F = AB + (C');
   await expect(page.locator('.from-error')).toContainText(')');
