@@ -40,15 +40,15 @@ export interface FsmTable {
 export function fsmProblem(circuit: Circuit): string | null {
   const types = circuit.components.map((c) => c.type);
   const ffs = circuit.components.filter((c) => FLIP_FLOPS.has(c.type));
-  if (ffs.length === 0) return tr('במעגל אין flip-flop, ולכן אין לו מצבים.', 'The circuit has no flip-flop, so it has no states.');
-  if (ffs.length > MAX_FSM_FLIP_FLOPS) return tr(`יש ${ffs.length} flip-flops. כאן אפשר עד ${MAX_FSM_FLIP_FLOPS}.`, `There are ${ffs.length} flip-flops. Up to ${MAX_FSM_FLIP_FLOPS} here.`);
+  if (ffs.length === 0) return tr('במעגל אין דלגלג, ולכן אין לו מצבים.', 'The circuit has no flip-flop, so it has no states.');
+  if (ffs.length > MAX_FSM_FLIP_FLOPS) return tr(`יש ${ffs.length} דלגלגים. כאן אפשר עד ${MAX_FSM_FLIP_FLOPS}.`, `There are ${ffs.length} flip-flops. Up to ${MAX_FSM_FLIP_FLOPS} here.`);
   const other = types.find(
     (t) => t === 'BLOCK' || t === 'SR_LATCH' || t === 'D_LATCH' || t === 'REGISTER4' || t === 'COUNTER4',
   );
-  if (other) return tr('טבלת מצבים נבנית כאן רק ממעגל של D, T, JK או SR flip-flops ושערים.', 'A state table is built here only from D, T, JK or SR flip-flops and gates.');
+  if (other) return tr('טבלת מצבים נבנית כאן רק ממעגל של דלגלגי D, T, JK או SR ושערים.', 'A state table is built here only from D, T, JK or SR flip-flops and gates.');
   const inputs = circuit.components.filter((c) => c.type === 'INPUT');
   if (inputs.length > MAX_FSM_INPUTS) return tr(`יש ${inputs.length} מתגים. כאן אפשר עד ${MAX_FSM_INPUTS} כניסות.`, `There are ${inputs.length} switches. Up to ${MAX_FSM_INPUTS} inputs here.`);
-  if (!circuit.components.some((c) => c.type === 'OUTPUT')) return tr('במעגל אין נורה (יציאה).', 'The circuit has no lamp (output).');
+  if (!circuit.components.some((c) => c.type === 'OUTPUT')) return tr('במעגל אין נורה (מוצא).', 'The circuit has no lamp (output).');
   return null;
 }
 

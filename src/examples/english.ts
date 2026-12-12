@@ -5,7 +5,7 @@
 export const GROUP_EN: Record<string, string> = {
   'השהיות ו-hazards': 'Delays and hazards',
   'רכיבים צירופיים': 'Combinational components',
-  'רכיבים עקיבים': 'Sequential components',
+  'רכיבים סדרתיים': 'Sequential components',
   'דיאגרמות זמנים ממבחנים': 'Timing diagrams from exams',
   'מכונות מצבים (FSM)': 'State machines (FSM)',
 };

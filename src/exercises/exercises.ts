@@ -326,7 +326,7 @@ function muxWithInverter(id: string, level: Level, n: 3 | 4): Family {
           return tr(`f(${vars.join(', ')}) ב-${muxName} ומהפך`, `f(${vars.join(', ')}) with a ${muxName} and an inverter`);
         },
         get task() {
-          return tr(`ממשו f = ${sigma(t)} בעזרת ${muxName} אחד, כש-${sel.join(', ')} מחוברים לקווי הבחירה (${sel[0]} הוא ה-MSB), ומהפך אחד לכל היותר. מותר לחבר קבועים 0 ו-1.`, `Implement f = ${sigma(t)} with one ${muxName}, with ${sel.join(', ')} on the select lines (${sel[0]} is the MSB), and at most one inverter. The constants 0 and 1 may be used.`);
+          return tr(`ממשו f = ${sigma(t)} בעזרת ${muxName} אחד, כש-${sel.join(', ')} מחוברים לכניסות הבחירה (${sel[0]} הוא ה-MSB), ומהפך אחד לכל היותר. מותר לחבר קבועים 0 ו-1.`, `Implement f = ${sigma(t)} with one ${muxName}, with ${sel.join(', ')} on the select lines (${sel[0]} is the MSB), and at most one inverter. The constants 0 and 1 may be used.`);
         },
         get source() {
           return tr(n === 3 ? '2025 מועד ב 1D, 2026 מועד א 1C (MUX 4:1 ושער אחד).' : '2026 מועד ג 1B (MUX 8:1 ומהפך יחיד).', n === 3 ? 'Exam 2025 B 1D, 2026 A 1C (a MUX 4:1 and one gate).' : 'Exam 2026 C 1B (a MUX 8:1 and a single inverter).');
@@ -368,7 +368,7 @@ const decoderOr: Family = {
         return tr('מפענח ו-OR כסכום מינטרמים (WK7; שאלה 2C במבחני 2026).', 'A decoder and an OR as a sum of minterms (WK7; question 2C in the 2026 exams).');
       },
       get hint() {
-        return tr('כל יציאה D_m של המפענח היא המינטרם m. לא לשכוח לחבר En ל-1.', 'Each decoder output D_m is the minterm m. Do not forget to tie En to 1.');
+        return tr('כל מוצא D_m של המפענח הוא המינטרם m. לא לשכוח לחבר En ל-1.', 'Each decoder output D_m is the minterm m. Do not forget to tie En to 1.');
       },
       inputs: vars,
       outputs: [{ id: 'F', table: t, expr: sopText(t, vars) }],
@@ -504,16 +504,16 @@ const fullAdderMux4: Family = {
     const carry = (b: number[]) => (b[0] & b[1]) | (b[2] & (b[0] ^ b[1]));
     return {
       get title() {
-        return tr('מסכם מלא משני MUX 4:1', 'A full adder from two MUX 4:1');
+        return tr('מחבר מלא משני MUX 4:1', 'A full adder from two MUX 4:1');
       },
       get task() {
-        return tr('בנו מסכם מלא: S = A ⊕ B ⊕ Cin ו-Cout = AB + Cin(A ⊕ B), בעזרת שני MUX 4:1 ומהפך אחד לכל היותר. מותר לחבר קבועים.', 'Build a full adder: S = A ⊕ B ⊕ Cin and Cout = AB + Cin(A ⊕ B), with two MUX 4:1 and at most one inverter. Constants may be used.');
+        return tr('בנו מחבר מלא: S = A ⊕ B ⊕ Cin ו-Cout = AB + Cin(A ⊕ B), בעזרת שני MUX 4:1 ומהפך אחד לכל היותר. מותר לחבר קבועים.', 'Build a full adder: S = A ⊕ B ⊕ Cin and Cout = AB + Cin(A ⊕ B), with two MUX 4:1 and at most one inverter. Constants may be used.');
       },
       get source() {
         return tr('2026 מועד ב 1C.', 'Exam 2026 B 1C.');
       },
       get hint() {
-        return tr('מחברים A ו-B לקווי הבחירה של שני המרבבים. לכל צירוף של AB, S הוא Cin או Cin′, ו-Cout הוא 0, Cin או 1.', 'Connect A and B to the select lines of both MUXes. For every combination of AB, S is Cin or Cin′, and Cout is 0, Cin or 1.');
+        return tr('מחברים A ו-B לכניסות הבחירה של שני המרבבים. לכל צירוף של AB, S הוא Cin או Cin′, ו-Cout הוא 0, Cin או 1.', 'Connect A and B to the select lines of both MUXes. For every combination of AB, S is Cin or Cin′, and Cout is 0, Cin or 1.');
       },
       inputs,
       outputs: [
@@ -522,7 +522,7 @@ const fullAdderMux4: Family = {
       ],
       rules: { allowed: ['MUX4', 'NOT'], max: { MUX4: 2, NOT: 1 }, constants: true },
       best: 3,
-      solution: () => frame(tr('פתרון: מסכם מלא מ-MUX', 'Solution: a full adder from MUXes'), inputs, ['S', 'Cout'], parts, wires),
+      solution: () => frame(tr('פתרון: מחבר מלא מ-MUX', 'Solution: a full adder from MUXes'), inputs, ['S', 'Cout'], parts, wires),
     };
   },
 };

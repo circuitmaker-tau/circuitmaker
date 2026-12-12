@@ -30,7 +30,7 @@ const PROBLEMS: { id: string; label: [string, string]; text: string; mode: 'rom'
     mode: 'rom',
   },
   { id: 'adder', label: ['מחבר 2 ביט (2020)', 'A 2-bit adder (2020)'], text: ADDER, mode: 'rom' },
-  { id: 'fa', label: ['מסכם מלא', 'A full adder'], text: 'S = A ⊕ B ⊕ C\nCout = AB + AC + BC', mode: 'pla' },
+  { id: 'fa', label: ['מחבר מלא', 'A full adder'], text: 'S = A ⊕ B ⊕ C\nCout = AB + AC + BC', mode: 'pla' },
   { id: 'lecture', label: ['ההרצאה (2023א)', 'The lecture (2023, A)'], text: "f(a,b,c,d) = cb' + ab\ng(a,b,c,d) = a'b'cd", mode: 'pla' },
   { id: 'e24', label: ['2024 מועד ב', '2024, B'], text: "f2 = C'\nh = A' + C'", mode: 'pla' },
   {
@@ -73,7 +73,7 @@ function RomStep({ set }: { set: FunctionSet }) {
     <section className="kmap-step" aria-label="ROM">
       <p className="hint">
         {tr(
-          `ב-ROM המפענח קבוע: שורה לכל צירוף של ${set.vars.join(', ')}. מתכנתים את מערך ה-OR: בכל שורה "שורפים" חיבור (●) לכל יציאה שערכה 1. כך ה-ROM הוא בדיוק טבלת האמת.`,
+          `ב-ROM המפענח קבוע: שורה לכל צירוף של ${set.vars.join(', ')}. מתכנתים את מערך ה-OR: בכל שורה "שורפים" חיבור (●) לכל מוצא שערכו 1. כך ה-ROM הוא בדיוק טבלת האמת.`,
           `In a ROM the decoder is fixed: a row for every combination of ${set.vars.join(', ')}. You program the OR array: in every row, "burn" a connection (●) for each output that is 1. So the ROM is exactly the truth table.`,
         )}
       </p>
@@ -181,7 +181,7 @@ function RomStep({ set }: { set: FunctionSet }) {
                       ? tr('חיבור אחד לא נכון', 'One connection is wrong')
                       : tr(`${wrong.size} חיבורים לא נכונים`, `${wrong.size} connections are wrong`)}
                     {tr(
-                      ', מסומנים באדום: חיבור שרוף הוא 1 ביציאה, וחסר חיבור הוא 0.',
+                      ', מסומנים באדום: חיבור שרוף הוא 1 במוצא, וחסר חיבור הוא 0.',
                       ', marked in red: a burnt connection is a 1 at the output, and no connection is a 0.',
                     )}
                   </li>
@@ -189,7 +189,7 @@ function RomStep({ set }: { set: FunctionSet }) {
                 {!sizeOk && (
                   <li>
                     {tr(
-                      'הגודל לא נכון. מספר המילים הוא מספר הכתובות (2 בחזקת מספר הכניסות), ורוחב המילה הוא מספר היציאות.',
+                      'הגודל לא נכון. מספר המילים הוא מספר הכתובות (2 בחזקת מספר הכניסות), ורוחב המילה הוא מספר המוצאים.',
                       'The size is wrong. The number of words is the number of addresses (2 to the number of inputs), and the width of a word is the number of outputs.',
                     )}
                   </li>
@@ -232,7 +232,7 @@ function PlaStep({ set }: { set: FunctionSet }) {
     <section className="kmap-step" aria-label="PLA">
       <p className="hint">
         {tr(
-          'כל שורה היא מכפלה P במישור ה-AND: לחיצה על משתנה מחליפה בין לא מחובר, המשתנה, והמשלים שלו (שורה בלי משתנים היא הקבוע 1). במישור ה-OR מחברים (●) כל מכפלה ליציאות שהיא משתתפת בהן. המטרה: כמה שפחות מכפלות (p), גם אם זה אומר לשתף מכפלה שלא נראית בביטוי המינימלי של פונקציה.',
+          'כל שורה היא מכפלה P במישור ה-AND: לחיצה על משתנה מחליפה בין לא מחובר, המשתנה, והמשלים שלו (שורה בלי משתנים היא הקבוע 1). במישור ה-OR מחברים (●) כל מכפלה למוצאים שהיא משתתפת בהם. המטרה: כמה שפחות מכפלות (p), גם אם זה אומר לשתף מכפלה שלא נראית בביטוי המינימלי של פונקציה.',
           'Every row is a product P in the AND plane: clicking a variable goes through not connected, the variable, and its complement (a row with no variables is the constant 1). In the OR plane, connect (●) each product to the outputs it takes part in. The aim: as few products (p) as possible, even if that means sharing a product that is not in the minimal expression of a function.',
         )}
       </p>
@@ -355,7 +355,7 @@ function PlaStep({ set }: { set: FunctionSet }) {
               </bdi>
               :{' '}
               {tr(
-                `${n} כניסות, ${set.fns.length} יציאות ו-${feedback.p} מכפלות, הכי מעט שאפשר.`,
+                `${n} כניסות, ${set.fns.length} מוצאים ו-${feedback.p} מכפלות, הכי מעט שאפשר.`,
                 `${n} inputs, ${set.fns.length} outputs and ${feedback.p} products, the fewest possible.`,
               )}
             </>
@@ -374,13 +374,13 @@ function PlaStep({ set }: { set: FunctionSet }) {
                 )}
                 {feedback.unused.map((i) => (
                   <li key={`u${i}`}>
-                    {tr(`P${i + 1} לא מחוברת לאף יציאה, ולכן אין בה צורך.`, `P${i + 1} feeds no output, so it is not needed.`)}
+                    {tr(`P${i + 1} לא מחוברת לאף מוצא, ולכן אין בה צורך.`, `P${i + 1} feeds no output, so it is not needed.`)}
                   </li>
                 ))}
                 {feedback.duplicate.map((i) => (
                   <li key={`d${i}`}>
                     {tr(
-                      `P${i + 1} זהה למכפלה קודמת. מכפלה אחת יכולה להזין כמה יציאות.`,
+                      `P${i + 1} זהה למכפלה קודמת. מכפלה אחת יכולה להזין כמה מוצאים.`,
                       `P${i + 1} is the same as an earlier product. One product can feed several outputs.`,
                     )}
                   </li>

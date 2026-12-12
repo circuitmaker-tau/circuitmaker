@@ -24,7 +24,7 @@ wire(['FA3', 'Cout'], ['Cout', 'in']);
 
 export const rippleAdder: Circuit = {
   version: 1,
-  name: 'מסכם ripple-carry של 4 ביט (0011 + 1011)',
+  name: 'מחבר ripple-carry של 4 ביט (0011 + 1011)',
   timeUnit: 'ns',
   components: [
     ...[0, 1, 2, 3].flatMap((i) => [

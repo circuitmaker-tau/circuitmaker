@@ -118,7 +118,7 @@ export function RequestDialog({ open, onClose }: { open: boolean; onClose: () =>
 
         <label className="field">
           <span>
-            {tr('מה בדיוק: ביטוי לכל יציאה, אחד בכל שורה או מופרדים ב-;', 'Exactly what: an expression for each output, one per line or separated by ;')}
+            {tr('מה בדיוק: ביטוי לכל מוצא, אחד בכל שורה או מופרדים ב-;', 'Exactly what: an expression for each output, one per line or separated by ;')}
           </span>
           <textarea
             dir="ltr"
@@ -149,7 +149,7 @@ export function RequestDialog({ open, onClose }: { open: boolean; onClose: () =>
             <>
               <p>
                 {tr('ייבנה:', 'To be built:')} <bdi dir="ltr">{result.text}</bdi>. {tr('משתנים:', 'Variables:')}{' '}
-                <bdi dir="ltr">{read.set.vars.join(', ')}</bdi>, {tr('יציאות:', 'outputs:')}{' '}
+                <bdi dir="ltr">{read.set.vars.join(', ')}</bdi>, {tr('מוצאים:', 'outputs:')}{' '}
                 <bdi dir="ltr">{read.set.fns.map((f) => f.name).join(', ')}</bdi>.
               </p>
               <p className={checked ? 'request-ok' : 'request-error'}>

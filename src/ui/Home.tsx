@@ -82,7 +82,7 @@ export function Home({ onOpenEditor, onHelp }: HomeProps) {
         <section className="hero">
           <Traces />
           <div className="hero-text">
-            <h1>{tr('השהיה של Tp אחד, וכבר יש ריצוד ביציאה', 'One Tp of delay, and the output already glitches')}</h1>
+            <h1>{tr('השהיה של Tp אחד, וכבר יש ריצוד במוצא', 'One Tp of delay, and the output already glitches')}</h1>
             <p className="lead">
               {tr(
                 'בונים מעגל משערים, קובעים Tp לכל שער, ורואים את האות עובר בחוטים ואת דיאגרמת הזמנים נבנית. בדיוק כמו בשאלות הזמנים במבחן של מבוא לחומרה.',

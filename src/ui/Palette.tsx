@@ -12,7 +12,7 @@ export const DRAG_MIME = 'application/x-circuitmaker-component';
 export const BLOCK_MIME = 'application/x-circuitmaker-block';
 
 const GROUPS: { title: [string, string]; types: ComponentType[] }[] = [
-  { title: ['כניסות ויציאות', 'Inputs and outputs'], types: ['INPUT', 'OUTPUT', 'CONST0', 'CONST1', 'CLOCK'] },
+  { title: ['כניסות ומוצאים', 'Inputs and outputs'], types: ['INPUT', 'OUTPUT', 'CONST0', 'CONST1', 'CLOCK'] },
   { title: ['שערים', 'Gates'], types: ['AND', 'OR', 'NOT', 'NAND', 'NOR', 'XOR', 'XNOR', 'BUF'] },
   {
     title: ['רכיבים צירופיים', 'Combinational'],
@@ -30,7 +30,7 @@ const GROUPS: { title: [string, string]; types: ComponentType[] }[] = [
     ],
   },
   {
-    title: ['רכיבים עקיבים', 'Sequential'],
+    title: ['רכיבים סדרתיים', 'Sequential'],
     types: ['D_FF', 'T_FF', 'JK_FF', 'SR_FF', 'SR_LATCH', 'D_LATCH', 'REGISTER4', 'COUNTER4'],
   },
 ];
@@ -79,7 +79,7 @@ export function Palette({ onAdd, onAddBlock, blocks = [] }: PaletteProps) {
         {blocks.length === 0 ? (
           <p className="hint">
             {tr(
-              'בונים משהו משערים, עם מתגים לכניסות ונורות ליציאות, בוחרים את כולם ולוחצים ״שמירה כבלוק״.',
+              'בונים משהו משערים, עם מתגים לכניסות ונורות למוצאים, בוחרים את כולם ולוחצים ״שמירה כבלוק״.',
               'Build something from gates, with switches for inputs and lamps for outputs, select it all and click "Save as block".',
             )}
           </p>
@@ -97,7 +97,7 @@ export function Palette({ onAdd, onAddBlock, blocks = [] }: PaletteProps) {
                   }}
                   onClick={() => onAddBlock?.(b.name)}
                   title={tr(
-                    `${b.name}: כניסות ${b.inputs.join(', ')}, יציאות ${b.outputs.join(', ')}`,
+                    `${b.name}: כניסות ${b.inputs.join(', ')}, מוצאים ${b.outputs.join(', ')}`,
                     `${b.name}: inputs ${b.inputs.join(', ')}, outputs ${b.outputs.join(', ')}`,
                   )}
                 >

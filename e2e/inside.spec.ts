@@ -6,7 +6,7 @@ test('take a full adder apart into half adders, and one of those into gates; the
   await expect(lamp(page, 'S3')).toHaveText('1'); // 0011 + 1011 = 1110
 
   await node(page, 'FA2').click();
-  await expect(page.locator('.expand-field')).toContainText('שני חצאי מסכם ו-OR');
+  await expect(page.locator('.expand-field')).toContainText('שני חצאי מחבר ו-OR');
   await button(page, 'פירוק לרכיבים').click();
   for (const id of ['FA2_h1', 'FA2_h2', 'FA2_o']) await expect(node(page, id)).toBeVisible();
   await expect(node(page, 'FA2')).toHaveCount(0);

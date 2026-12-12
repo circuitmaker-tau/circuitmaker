@@ -3,7 +3,7 @@ import { openExample } from './helpers';
 
 test('critical path: the MUX from gates is 3 Tp through the inverter, highlighted on the canvas', async ({ page }) => {
   await openExample(page, 'mux2');
-  await page.getByRole('tab', { name: 'נתיב קריטי' }).click();
+  await page.getByRole('tab', { name: 'מסלול קריטי' }).click();
   await expect(page.locator('.critical-total')).toContainText('3 ns');
   await expect(page.locator('.critical-summary')).toContainText('S0 → n1 → a2 → o1 → F');
   // the path is marked on the canvas: four components and their wires
@@ -13,7 +13,7 @@ test('critical path: the MUX from gates is 3 Tp through the inverter, highlighte
 
 test('critical path: the ripple-carry adder, and another lamp chosen from the table', async ({ page }) => {
   await openExample(page, 'ripple');
-  await page.getByRole('tab', { name: 'נתיב קריטי' }).click();
+  await page.getByRole('tab', { name: 'מסלול קריטי' }).click();
   await expect(page.locator('.critical-total')).toContainText('4 ns');
   // rows are sorted by delay: Cout, S3, S2, S1, S0
   const s1 = page.locator('.critical-table tbody tr').nth(3);

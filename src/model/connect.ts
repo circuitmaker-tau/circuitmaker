@@ -13,7 +13,7 @@ export function canConnect(circuit: Circuit, from: PortRef, to: PortRef): Connec
   const dst = circuit.components.find((c) => c.id === to.component);
   if (!src || !dst) return { ok: false, reason: tr('אחד הרכיבים לא קיים', 'One of the components does not exist') };
   if (!outputsOfComponent(src).includes(from.port)) {
-    return { ok: false, reason: tr('חוט חייב לצאת מיציאה של רכיב', 'A wire must start at an output of a component') };
+    return { ok: false, reason: tr('חוט חייב לצאת ממוצא של רכיב', 'A wire must start at an output of a component') };
   }
   if (!inputsOfComponent(dst).includes(to.port)) {
     return { ok: false, reason: tr('חוט חייב להיכנס לכניסה של רכיב', 'A wire must end at an input of a component') };

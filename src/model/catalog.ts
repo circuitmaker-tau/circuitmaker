@@ -75,8 +75,8 @@ export const CATALOG: Record<ComponentType, ComponentDef> = {
   XOR: gate('XOR', 2, 4),
   XNOR: gate('XNOR', 2, 2),
 
-  HALF_ADDER: block('combinational', 'חצי מסכם', ['A', 'B'], ['S', 'C']),
-  FULL_ADDER: block('combinational', 'מסכם מלא', ['A', 'B', 'Cin'], ['S', 'Cout']),
+  HALF_ADDER: block('combinational', 'חצי מחבר', ['A', 'B'], ['S', 'C']),
+  FULL_ADDER: block('combinational', 'מחבר מלא', ['A', 'B', 'Cin'], ['S', 'Cout']),
   MUX2: block('combinational', 'MUX 2:1', [...seq('I', 2), 'S0'], ['f']),
   MUX4: block('combinational', 'MUX 4:1', [...seq('I', 4), ...seq('S', 2)], ['f']),
   MUX8: block('combinational', 'MUX 8:1', [...seq('I', 8), ...seq('S', 3)], ['f']),

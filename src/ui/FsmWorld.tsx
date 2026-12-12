@@ -302,7 +302,7 @@ export function FsmWorld({ onHome, onHelp }: { onHome: () => void; onHelp: () =>
           <h2>{tr('מכונת מצבים: מהמעגל לטבלה ולדיאגרמה', 'A state machine: from the circuit to the table and the diagram')}</h2>
           <p className="hint">
             {tr(
-              'מנתחים מכונה שבנויה מ-flip-flops, כמו בהרצאה: ממלאים את טבלת המצבים (המצב הבא והפלט לכל מצב ולכל קלט), ואחר כך מציירים את דיאגרמת המצבים. המשוב בודק כל תא וכל חץ מול המעגל עצמו.',
+              'מנתחים מכונה שבנויה מדלגלגים, כמו בהרצאה: ממלאים את טבלת המצבים (המצב הבא והפלט לכל מצב ולכל קלט), ואחר כך מציירים את דיאגרמת המצבים. המשוב בודק כל תא וכל חץ מול המעגל עצמו.',
               'Analyse a machine built from flip-flops, as in the lecture: fill in its state table (the next state and the output for every state and input), then draw its state diagram. The feedback checks every cell and every arrow against the circuit itself.',
             )}
           </p>
@@ -340,7 +340,7 @@ export function FsmWorld({ onHome, onHelp }: { onHome: () => void; onHelp: () =>
             )}
             <p className="hint">
               {tr(
-                `flip-flops: ${t.flipFlops.join(', ')} (המצב הוא ${t.flipFlops.join('')}), כניסות: ${t.inputs.join(', ') || 'אין'}, יציאות: ${t.outputs.join(', ')}. לתזכורת:`,
+                `דלגלגים: ${t.flipFlops.join(', ')} (המצב הוא ${t.flipFlops.join('')}), כניסות: ${t.inputs.join(', ') || 'אין'}, מוצאים: ${t.outputs.join(', ')}. לתזכורת:`,
                 `flip-flops: ${t.flipFlops.join(', ')} (the state is ${t.flipFlops.join('')}), inputs: ${t.inputs.join(', ') || 'none'}, outputs: ${t.outputs.join(', ')}. Reminder:`,
               )}{' '}
               <bdi dir="ltr" className="expr-code">
@@ -469,7 +469,7 @@ export function FsmWorld({ onHome, onHelp }: { onHome: () => void; onHelp: () =>
                       </strong>
                       {wrongCells.size > 0 &&
                         tr(
-                          'התאים השגויים מסומנים באדום. מציבים את המצב ואת הקלט במשוואות של כניסות ה-flip-flops, ואז במשוואה האופיינית שלהם.',
+                          'התאים השגויים מסומנים באדום. מציבים את המצב ואת הקלט במשוואות של כניסות הדלגלגים, ואז במשוואה האופיינית שלהם.',
                           'The wrong cells are marked in red. Put the state and the input into the equations of the flip-flop inputs, then into their characteristic equation.',
                         )}
                     </>

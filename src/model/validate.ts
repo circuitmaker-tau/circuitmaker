@@ -50,7 +50,7 @@ function checkComponent(c: Component, issues: Issue[]): void {
     const pins = c.props?.pins;
     const names = (x: unknown) => Array.isArray(x) && x.every((n) => typeof n === 'string');
     if (typeof c.props?.block !== 'string' || !pins || !names(pins.in) || !names(pins.out)) {
-      err('BAD_PROP', tr(`לבלוק ${c.id} חסרים השם והכניסות והיציאות שלו`, `The block ${c.id} lacks its name, inputs and outputs`));
+      err('BAD_PROP', tr(`לבלוק ${c.id} חסרים השם והכניסות והמוצאים שלו`, `The block ${c.id} lacks its name, inputs and outputs`));
     }
   } else if (!Number.isInteger(c.inputs) || c.inputs < def.minInputs || c.inputs > def.maxInputs) {
     err(
@@ -71,7 +71,7 @@ function checkComponent(c: Component, issues: Issue[]): void {
     }
   }
   if (p.init !== undefined) {
-    if (!def.stateful) err('BAD_PROP', tr('ערך התחלתי מתאים רק ל-latch ול-flip-flop', 'An initial value is only for a latch or a flip-flop'));
+    if (!def.stateful) err('BAD_PROP', tr('ערך התחלתי מתאים רק ל-latch ולדלגלג', 'An initial value is only for a latch or a flip-flop'));
     else if (p.init !== 0 && p.init !== 1 && p.init !== 'X') {
       err('BAD_PROP', tr('ערך התחלתי חייב להיות 0, 1 או X', 'An initial value must be 0, 1 or X'));
     }
@@ -146,11 +146,11 @@ export function validateCircuit(circuit: Circuit): Issue[] {
       return false;
     }
     if (side === 'from' && !outs.includes(ref.port)) {
-      err('WIRE_FROM_NOT_OUTPUT', tr(`חוט ${wireId} חייב לצאת מיציאה, ו-${ref.port} היא כניסה`, `Wire ${wireId} must start at an output, and ${ref.port} is an input`));
+      err('WIRE_FROM_NOT_OUTPUT', tr(`חוט ${wireId} חייב לצאת ממוצא, ו-${ref.port} היא כניסה`, `Wire ${wireId} must start at an output, and ${ref.port} is an input`));
       return false;
     }
     if (side === 'to' && !ins.includes(ref.port)) {
-      err('WIRE_TO_NOT_INPUT', tr(`חוט ${wireId} חייב להיכנס לכניסה, ו-${ref.port} היא יציאה`, `Wire ${wireId} must end at an input, and ${ref.port} is an output`));
+      err('WIRE_TO_NOT_INPUT', tr(`חוט ${wireId} חייב להיכנס לכניסה, ו-${ref.port} הוא מוצא`, `Wire ${wireId} must end at an input, and ${ref.port} is an output`));
       return false;
     }
     return true;

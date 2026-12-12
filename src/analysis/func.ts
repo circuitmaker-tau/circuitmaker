@@ -36,7 +36,7 @@ export function unsupportedReason(circuit: Circuit): string | null {
   const flat = flattenBlocks(circuit).circuit;
   if (flat.components.some((c) => CATALOG[c.type].category === 'sequential' || c.type === 'CLOCK')) {
     return tr(
-      'הניתוח מיועד למעגלים צירופיים. במעגל יש שעון, latch או flip-flop.',
+      'הניתוח מיועד למעגלים צירופיים. במעגל יש שעון, latch או דלגלג.',
       'The analysis is meant for combinational circuits. This one has a clock, a latch or a flip-flop.',
     );
   }

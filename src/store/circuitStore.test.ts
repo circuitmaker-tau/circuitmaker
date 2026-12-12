@@ -276,7 +276,7 @@ describe('undo, redo, copy and paste', () => {
     const parts = store().expand(id);
     expect(parts).toEqual([`${id}_h1`, `${id}_h2`, `${id}_o`]);
     expect(store().circuit.wires.some((w) => w.from.component === `${id}_o` && w.to.component === lamp)).toBe(true);
-    expect(store().message).toContain('שני חצאי מסכם');
+    expect(store().message).toContain('שני חצאי מחבר');
     store().undo();
     expect(store().circuit.components.map((c) => c.id)).toEqual([id, lamp]);
     const gate = store().addComponent('AND', { x: 0, y: 200 });

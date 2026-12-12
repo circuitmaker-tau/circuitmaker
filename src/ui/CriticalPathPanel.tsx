@@ -68,14 +68,14 @@ export function CriticalPathPanel() {
         </p>
         <p className="hint">
           {tr(
-            'זה הנתיב הארוך ביותר מכניסה ליציאה, והוא מסומן בכתום במעגל. כל רכיב נספר עם ההשהיה הגדולה מבין tpLH ו-tpHL. עד שעובר הזמן הזה, היציאות עלולות עוד להשתנות.',
+            'זה המסלול הארוך ביותר מכניסה למוצא, והוא מסומן בכתום במעגל. כל רכיב נספר עם ההשהיה הגדולה מבין tpLH ו-tpHL. עד שעובר הזמן הזה, המוצאים עלולים עוד להשתנות.',
             'This is the longest path from an input to an output, marked in orange in the circuit. Every component counts with the larger of tpLH and tpHL. Until this time has passed, the outputs may still change.',
           )}
         </p>
         {hasClock && clockBound && (
           <p className="hint">
             {tr(
-              'בין שתי עליות שעון השינוי צריך להספיק להגיע מיציאת flip-flop לכניסה של flip-flop: הנתיב הארוך ביותר כזה הוא',
+              'בין שתי עליות שעון השינוי צריך להספיק להגיע ממוצא של דלגלג לכניסה של דלגלג: המסלול הארוך ביותר כזה הוא',
               'Between two clock edges a change must get from a flip-flop output to a flip-flop input: the longest such path is',
             )}{' '}
             <b dir="ltr">{time(clockBound.delay)}</b>
@@ -90,7 +90,7 @@ export function CriticalPathPanel() {
               <th>{tr('אל', 'To')}</th>
               <th>{tr('השהיה', 'Delay')}</th>
               <th>{tr('רמות', 'Levels')}</th>
-              <th>{tr('הנתיב', 'Path')}</th>
+              <th>{tr('המסלול', 'Path')}</th>
             </tr>
           </thead>
           <tbody>
@@ -106,7 +106,7 @@ export function CriticalPathPanel() {
                     setChosen(p.end);
                   }
                 }}
-                title={tr('לחיצה מסמנת את הנתיב הזה במעגל', 'Click to mark this path in the circuit')}
+                title={tr('לחיצה מסמנת את המסלול הזה במעגל', 'Click to mark this path in the circuit')}
               >
                 <td>
                   <bdi>{p.end}</bdi>

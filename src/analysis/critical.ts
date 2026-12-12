@@ -124,7 +124,7 @@ function longestPaths(circuit: Circuit): CriticalResult {
     return {
       ok: false,
       reason: tr(
-        `יש במעגל לולאה של רכיבים בלי flip-flop (דרך ${looped}), למשל latch שבנוי משערים, ולכן אין לו נתיב קריטי מוגדר.`,
+        `יש במעגל לולאה של רכיבים בלי דלגלג (דרך ${looped}), למשל latch שבנוי משערים, ולכן אין לו מסלול קריטי מוגדר.`,
         `The circuit has a loop of components without a flip-flop (through ${looped}), such as a latch built from gates, so it has no defined critical path.`,
       ),
     };
@@ -133,7 +133,7 @@ function longestPaths(circuit: Circuit): CriticalResult {
     return {
       ok: false,
       reason: tr(
-        'מחברים מתג לשערים ומהם לנורה, והנתיב הארוך ביותר יופיע כאן.',
+        'מחברים מתג לשערים ומהם לנורה, והמסלול הארוך ביותר יופיע כאן.',
         'Connect a switch to gates and those to a lamp, and the longest path will show here.',
       ),
     };

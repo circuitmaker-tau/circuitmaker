@@ -62,7 +62,7 @@ describe('the state table of a machine', () => {
 
   it('says when a circuit is not a machine', () => {
     expect(fsmProblem(bambaFsm)).toBeNull();
-    expect(fsmProblem(wk5Levels)).toContain('flip-flop');
+    expect(fsmProblem(wk5Levels)).toContain('דלגלג');
   });
 
   it('checks a drawn diagram arrow by arrow', () => {

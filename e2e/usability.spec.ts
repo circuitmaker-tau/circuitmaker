@@ -68,7 +68,7 @@ test('symbol buttons type into an expression; a requested circuit is a sum of pr
   await page.goto('./#/editor');
   await menuAction(page, 'בקשת מעגל');
   await expect(page.getByLabel('בעזרת')).toHaveValue('sop');
-  const field = page.getByLabel(/ביטוי לכל יציאה/);
+  const field = page.getByLabel(/ביטוי לכל מוצא/);
   await field.fill('F = X0');
   const symbols = page.locator('.request-dialog').getByRole('group', { name: 'סמלים' });
   await symbols.getByRole('button', { name: 'מכפלה (AND): ·' }).click();

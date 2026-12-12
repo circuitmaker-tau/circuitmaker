@@ -118,7 +118,7 @@ function decoder(n: number): Expansion {
     wires,
     inputs,
     outputs,
-    summary: tr(`מהפך לכל כניסה ו-AND לכל יציאה (${1 << n} שערי AND עם En)`, `an inverter per input and an AND per output (${1 << n} AND gates with En)`),
+    summary: tr(`מהפך לכל כניסה ו-AND לכל מוצא (${1 << n} שערי AND עם En)`, `an inverter per input and an AND per output (${1 << n} AND gates with En)`),
   };
 }
 
@@ -152,7 +152,7 @@ export function expansionOf(c: Component, connected: ReadonlySet<string>): Expan
         ],
         inputs: { A: ['h1.A'], B: ['h1.B'], Cin: ['h2.B'] },
         outputs: { S: 'h2.S', Cout: 'o.out' },
-        summary: tr('שני חצאי מסכם ו-OR: S = A⊕B⊕Cin, Cout = AB + Cin(A⊕B)', 'two half adders and an OR: S = A⊕B⊕Cin, Cout = AB + Cin(A⊕B)'),
+        summary: tr('שני חצאי מחבר ו-OR: S = A⊕B⊕Cin, Cout = AB + Cin(A⊕B)', 'two half adders and an OR: S = A⊕B⊕Cin, Cout = AB + Cin(A⊕B)'),
       };
     case 'MUX2':
     case 'MUX4':
@@ -206,7 +206,7 @@ export function expansionOf(c: Component, connected: ReadonlySet<string>): Expan
         wires: [],
         inputs: { ...Object.fromEntries(seq('D', 4).map((p, i) => [p, [`d${i}.D`]])), CLK: seq('d', 4).map((d) => `${d}.CLK`) },
         outputs: Object.fromEntries(seq('Q', 4).map((p, i) => [p, `d${i}.Q`])),
-        summary: tr('ארבעה D flip-flop עם שעון משותף', 'four D flip-flops with a shared clock'),
+        summary: tr('ארבעה דלגלגי D עם שעון משותף', 'four D flip-flops with a shared clock'),
       };
     }
     case 'COUNTER4': {
@@ -245,7 +245,7 @@ export function expansionOf(c: Component, connected: ReadonlySet<string>): Expan
         wires,
         inputs,
         outputs: Object.fromEntries(seq('Q', 4).map((p, i) => [p, `t${i}.Q`])),
-        summary: tr('ארבעה T flip-flop: T0 = 1, T1 = Q0, T2 = Q0Q1, T3 = Q0Q1Q2 (מונה סינכרוני)', 'four T flip-flops: T0 = 1, T1 = Q0, T2 = Q0Q1, T3 = Q0Q1Q2 (a synchronous counter)'),
+        summary: tr('ארבעה דלגלגי T: T0 = 1, T1 = Q0, T2 = Q0Q1, T3 = Q0Q1Q2 (מונה סינכרוני)', 'four T flip-flops: T0 = 1, T1 = Q0, T2 = Q0Q1, T3 = Q0Q1Q2 (a synchronous counter)'),
       };
     }
     default:
