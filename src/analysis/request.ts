@@ -26,14 +26,14 @@ export const METHODS: { id: Method; he: string; en: string; fanIn: boolean }[] =
   { id: 'pos', he: 'שערי OR, AND ו-NOT (מכפלת סכומים)', en: 'OR, AND and NOT gates (product of sums)', fanIn: true },
   { id: 'nand', he: 'שערי NAND בלבד', en: 'NAND gates only', fanIn: true },
   { id: 'nor', he: 'שערי NOR בלבד', en: 'NOR gates only', fanIn: true },
-  { id: 'mux', he: 'MUX אחד לכל יציאה ומהפך', en: 'One MUX per output and an inverter', fanIn: false },
+  { id: 'mux', he: 'MUX אחד לכל מוצא ומהפך', en: 'One MUX per output and an inverter', fanIn: false },
   { id: 'mux2', he: 'MUX 2:1 בלבד', en: 'MUX 2:1 only', fanIn: false },
   { id: 'decoder', he: 'מפענח ושערי OR', en: 'A decoder and OR gates', fanIn: true },
 ];
 
 export const PRESETS: { id: string; he: string; en: string; text: string }[] = [
-  { id: 'fa', he: 'מסכם מלא', en: 'A full adder', text: 'S = A ⊕ B ⊕ C; Cout = AB + AC + BC' },
-  { id: 'ha', he: 'חצי מסכם', en: 'A half adder', text: 'S = A ⊕ B; Cout = AB' },
+  { id: 'fa', he: 'מחבר מלא', en: 'A full adder', text: 'S = A ⊕ B ⊕ C; Cout = AB + AC + BC' },
+  { id: 'ha', he: 'חצי מחבר', en: 'A half adder', text: 'S = A ⊕ B; Cout = AB' },
   { id: 'maj', he: 'רוב מתוך 3', en: 'Majority of 3', text: 'F = AB + AC + BC' },
   { id: 'eq', he: 'השוואה של שני מספרים של 2 ביט', en: 'Equality of two 2-bit numbers', text: "E(A1,A0,B1,B0) = (A1 ⊕ B1)'(A0 ⊕ B0)'" },
 ];

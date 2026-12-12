@@ -83,7 +83,7 @@ export function gradeExercise(circuit: Circuit, ex: Exercise): Grade {
   if (missing.length) broken.push(tr(`המתג ${list(missing)} חסר. כדאי להתחיל מחדש את השאלה.`, `The switch ${list(missing)} is missing. Better start the question again.`));
   if (extra.length) broken.push(tr(`אסור להוסיף מתגים (${list(extra)}): יש רק ${ex.inputs.join(', ')}.`, `Adding switches is not allowed (${list(extra)}): there are only ${ex.inputs.join(', ')}.`));
   if (flat.components.some((c) => CATALOG[c.type].category === 'sequential' || c.type === 'CLOCK')) {
-    broken.push(tr('זו שאלה על מעגל צירופי: בלי שעון, latch או flip-flop.', 'This question is about a combinational circuit: no clock, latch or flip-flop.'));
+    broken.push(tr('זו שאלה על מעגל צירופי: בלי שעון, latch או דלגלג.', 'This question is about a combinational circuit: no clock, latch or flip-flop.'));
   }
 
   // ------------------------------------------------------------ the function
@@ -124,7 +124,7 @@ export function gradeExercise(circuit: Circuit, ex: Exercise): Grade {
     if (unknown.length) {
       notes.push({
         kind: 'warn',
-        text: tr(`ב-${unknown.length} שורות היציאה לא מוגדרת (X): כנראה יש כניסה של רכיב שלא מחוברת.`, `In ${unknown.length} rows the output is undefined (X): a component input is probably not connected.`),
+        text: tr(`ב-${unknown.length} שורות המוצא לא מוגדר (X): כנראה יש כניסה של רכיב שלא מחוברת.`, `In ${unknown.length} rows the output is undefined (X): a component input is probably not connected.`),
       });
     }
     for (const x of wrong.filter((y) => y.got !== 'X').slice(0, 3)) {

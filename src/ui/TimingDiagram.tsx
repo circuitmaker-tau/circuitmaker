@@ -191,7 +191,7 @@ export function TimingDiagram() {
               ['timing', 'דיאגרמת זמנים', 'Timing diagram'],
               ['analysis', 'ניתוח hazards', 'Hazard analysis'],
               ['truth', 'טבלת אמת', 'Truth table'],
-              ['critical', 'נתיב קריטי', 'Critical path'],
+              ['critical', 'מסלול קריטי', 'Critical path'],
               ['practice', 'תרגול', 'Practice'],
               ['exercise', 'תרגול עצמי', 'Self-practice'],
             ] as const

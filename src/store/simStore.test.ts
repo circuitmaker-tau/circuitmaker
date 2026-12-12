@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { downCounter } from '../examples/downCounter';
 import { jkFromClock } from '../examples/jkFromClock';
 import { mux2FromGates } from '../examples/mux2FromGates';
@@ -229,5 +229,40 @@ describe('breakpoints', () => {
       expect(useSimStore.getState().playing).toBe(false);
     }
     useSimStore.getState().setStopEachCycle(false);
+  });
+});
+
+describe('turning the delays off and on (lecturer, 12.12)', () => {
+  afterEach(() => useSimStore.getState().setDelays(true));
+
+  it('without delays the MUX does not glitch, and F never leaves 1', () => {
+    useSimStore.getState().setDelays(false);
+    useSimStore.getState().flip('S0');
+    useSimStore.getState().skipToEnd();
+    expect(useSimStore.getState().sim!.now).toBe(0); // everything happens at once
+    expect(wave('o1:out')).toBe('0:1');
+  });
+
+  it('the circuit keeps its Tp, and turning the delays back on brings the glitch back', () => {
+    useSimStore.getState().setDelays(false);
+    const gates = useCircuitStore.getState().circuit.components.filter((c) => c.type === 'AND');
+    expect(gates.every((c) => c.delay > 0)).toBe(true);
+    useSimStore.getState().setDelays(true);
+    useSimStore.getState().flip('S0');
+    useSimStore.getState().skipToEnd();
+    expect(wave('o1:out')).toBe('0:1 2:0 3:1');
+  });
+
+  it('the down counter counts the same without delays (TC-S1)', () => {
+    useCircuitStore.getState().loadCircuit(structuredClone(downCounter));
+    useSimStore.getState().setDelays(false);
+    const q = (net: string) => useSimStore.getState().sim!.value(net);
+    const word = () => ['3', '2', '1', '0'].map((i) => q(`J${i}:Q`)).join('');
+    const seen: string[] = [];
+    for (let i = 0; i < 3; i++) {
+      useSimStore.getState().cycle();
+      seen.push(word());
+    }
+    expect(seen).toEqual(['1111', '1110', '1101']);
   });
 });

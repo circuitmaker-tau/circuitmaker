@@ -5,6 +5,20 @@ import type { Speed } from '../store/simStore';
 import { useCircuitStore } from '../store/circuitStore';
 import { textDir, tr } from '../i18n/lang';
 import { useScrollHint } from './useScrollHint';
+import { frequencyText, nextHalfPeriod } from './clockSpeed';
+
+/** Change the clock's speed: the first clock gets `half`, and every other clock keeps its ratio to it. */
+function setClockHalfPeriod(half: number) {
+  const { circuit, updateComponent } = useCircuitStore.getState();
+  const clocks = circuit.components.filter((c) => c.type === 'CLOCK');
+  if (clocks.length === 0) return;
+  const first = clocks[0].props?.halfPeriod ?? 1;
+  for (const c of clocks) {
+    const own = c.props?.halfPeriod ?? 1;
+    const next = Math.max(0.1, Math.round(((own * half) / first) * 10) / 10);
+    if (next !== own) updateComponent(c.id, { props: { halfPeriod: next } });
+  }
+}
 
 const SPEED_LABEL: Record<Speed, string> = {
   0.25: '×0.25',
@@ -25,7 +39,11 @@ export function SimControls() {
   const stopAt = useSimStore((s) => s.stopAt);
   const stopEachCycle = useSimStore((s) => s.stopEachCycle);
   const stoppedAt = useSimStore((s) => s.stoppedAt);
-  const { setStopAt, setStopEachCycle } = useSimStore.getState();
+  const { setStopAt, setStopEachCycle, setDelays } = useSimStore.getState();
+  const delays = useSimStore((s) => s.delays);
+  const half = useCircuitStore(
+    (s) => s.circuit.components.find((c) => c.type === 'CLOCK')?.props?.halfPeriod ?? null,
+  );
   // what is being typed (shown as is while the field has focus), else the breakpoint itself
   const [draft, setDraft] = useState<string | null>(null);
   const bar = useScrollHint<HTMLDivElement>();
@@ -126,6 +144,51 @@ export function SimControls() {
           </label>
         )}
       </span>
+      {/* the lecturer's review (12.12): turn the delays off and on, and make the clock faster or slower */}
+      <label
+        className={`sim-delays${delays ? '' : ' off'}`}
+        title={tr(
+          'כשהתיבה כבויה כל רכיב מגיב מיד (Tp = 0), כדי לראות קודם מה המעגל מחשב. ה-Tp של הרכיבים נשמר.',
+          'With the box off every component reacts at once (Tp = 0), to see first what the circuit computes. The components keep their Tp.',
+        )}
+      >
+        <input
+          type="checkbox"
+          checked={delays}
+          aria-label={tr('הרצה עם השהיות', 'Run with delays')}
+          onChange={(e) => setDelays(e.target.checked)}
+        />
+        {delays ? tr('השהיות', 'Delays') : 'Tp = 0'}
+      </label>
+      {half !== null && (
+        <span
+          className="sim-clock"
+          role="group"
+          aria-label={tr('מחזור השעון', 'Clock period')}
+          title={[tr('מחזור השעון', 'Clock period'), frequencyText(2 * half, unit)].filter(Boolean).join(', ')}
+        >
+          <button
+            type="button"
+            onClick={() => setClockHalfPeriod(nextHalfPeriod(half, -1))}
+            disabled={nextHalfPeriod(half, -1) === half}
+            aria-label={tr('שעון מהיר יותר', 'Faster clock')}
+          >
+            −
+          </button>
+          <bdi dir="ltr" className="sim-clock-value">
+            T = {Number((2 * half).toFixed(1))}
+            {unit !== 'none' && ` ${unit}`}
+          </bdi>
+          <button
+            type="button"
+            onClick={() => setClockHalfPeriod(nextHalfPeriod(half, 1))}
+            disabled={nextHalfPeriod(half, 1) === half}
+            aria-label={tr('שעון איטי יותר', 'Slower clock')}
+          >
+            +
+          </button>
+        </span>
+      )}
       <label className="sim-speed">
         {tr('מהירות', 'Speed')}
         <select value={speed} onChange={(e) => setSpeed(Number(e.target.value) as Speed)}>

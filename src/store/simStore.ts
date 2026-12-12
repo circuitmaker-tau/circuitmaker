@@ -12,6 +12,7 @@ import { Simulator } from '../engine/simulator';
 import type { Circuit } from '../model';
 import type { Logic } from '../engine/logic';
 import { delayToTicks } from '../model/time';
+import { withoutDelays } from '../model/noDelay';
 import { useCircuitStore } from './circuitStore';
 import { loadPrefs, savePrefs } from './prefs';
 import type { Speed } from './speeds';
@@ -102,6 +103,13 @@ export interface SimState {
   stoppedAt: number | null;
   setStopAt: (tick: number | null) => void;
   setStopEachCycle: (on: boolean) => void;
+  /**
+   * Run with the Tp of every component (the default), or with every Tp = 0
+   * (the lecturer's review, 12.12), to see first what the circuit computes and
+   * then how the delays make it glitch. The circuit itself keeps its Tp.
+   */
+  delays: boolean;
+  setDelays: (on: boolean) => void;
 
   reset: (circuit: Circuit) => void;
   /** A change to make right after the next reset, then play (the analysis demo). */
@@ -174,9 +182,16 @@ export const useSimStore = create<SimState>()((set, get) => {
     stopAt: null,
     stopEachCycle: false,
     stoppedAt: null,
+    delays: true,
 
     setStopAt: (tick) => set({ stopAt: tick !== null && tick > 0 ? tick : null }),
     setStopEachCycle: (on) => set({ stopEachCycle: on }),
+
+    setDelays: (on) => {
+      if (get().delays === on) return;
+      set({ delays: on });
+      get().reset(useCircuitStore.getState().circuit);
+    },
 
     prepareDemo: (change) => {
       pendingDemo = change;
@@ -184,7 +199,7 @@ export const useSimStore = create<SimState>()((set, get) => {
 
     reset: (circuit) =>
       set((s) => {
-        const sim = new Simulator(circuit);
+        const sim = new Simulator(s.delays ? circuit : withoutDelays(circuit));
         const demo = pendingDemo;
         pendingDemo = null;
         if (demo) sim.setNet(demo.net, demo.value, demo.at);

@@ -40,7 +40,7 @@ export function blockFromSelection(circuit: Circuit, ids: readonly string[], nam
   if (inputs.length === 0 || outputs.length === 0) {
     return {
       ok: false,
-      error: tr('בבלוק צריכים להיות מתגים (הכניסות שלו) ונורות (היציאות שלו). בוחרים גם אותם.', 'A block needs switches (its inputs) and lamps (its outputs). Select them too.'),
+      error: tr('בבלוק צריכים להיות מתגים (הכניסות שלו) ונורות (המוצאים שלו). בוחרים גם אותם.', 'A block needs switches (its inputs) and lamps (its outputs). Select them too.'),
     };
   }
   if (parts.length === inputs.length + outputs.length) {

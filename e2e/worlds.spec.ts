@@ -115,20 +115,20 @@ test('ROM and PLA: burn the OR array, then a PLA with too many products', async 
   await expect(page.locator('.expr-verdict')).toContainText('ה-ROM נכון');
 
   // the full adder in a PLA: the minimal answer has p = 7
-  await button(page, 'מסכם מלא').click();
+  await button(page, 'מחבר מלא').click();
   await expect(page.getByRole('tab', { name: 'PLA' })).toHaveAttribute('aria-selected', 'true');
   await button(page, 'הצגת פתרון').click();
   await expect(page.locator('.expr-verdict')).toContainText('3×2×7');
   // one more product that feeds nothing
   await button(page, 'הוספת מכפלה').click();
   await button(page, 'בדיקה').click();
-  await expect(page.locator('.expr-verdict')).toContainText('P8 לא מחוברת לאף יציאה');
+  await expect(page.locator('.expr-verdict')).toContainText('P8 לא מחוברת לאף מוצא');
 });
 
 test('request a circuit: a half adder from NAND gates only, checked before it loads', async ({ page }) => {
   await page.goto('./#/editor');
   await menuAction(page, 'בקשת מעגל');
-  await page.getByLabel('בנה').selectOption({ label: 'חצי מסכם' });
+  await page.getByLabel('בנה').selectOption({ label: 'חצי מחבר' });
   await page.getByLabel('בעזרת').selectOption({ label: 'שערי NAND בלבד' });
   await expect(page.locator('.request-dialog .request-ok')).toContainText('נכון בכל 4 השורות');
   await button(page, 'בניית המעגל').click();
@@ -145,7 +145,7 @@ test('request a circuit: a half adder from NAND gates only, checked before it lo
   // a request that cannot be built says why, and cannot be confirmed
   await menuAction(page, 'בקשת מעגל');
   await page.getByLabel('בעזרת').selectOption({ label: 'מפענח ושערי OR' });
-  await page.getByLabel(/ביטוי לכל יציאה/).fill('F = ABCD');
+  await page.getByLabel(/ביטוי לכל מוצא/).fill('F = ABCD');
   await expect(page.locator('.request-dialog .request-error')).toContainText('2 או 3 משתנים');
   await expect(button(page, 'בניית המעגל')).toBeDisabled();
 });

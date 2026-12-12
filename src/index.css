@@ -494,6 +494,9 @@ html[lang='en'] .topbar .actions button {
   background: var(--panel);
   border-bottom: 1px solid var(--line);
   white-space: nowrap;
+  /* on a narrow desktop window the controls wrap to a second row, so none is ever cut off */
+  flex-wrap: wrap;
+  row-gap: 4px;
   overflow-x: auto;
 }
 
@@ -507,6 +510,30 @@ html[lang='en'] .topbar .actions button {
   font-size: 0.8rem;
   color: var(--muted);
   min-width: 4em;
+}
+
+.sim-delays,
+.sim-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.sim-delays.off {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.sim-clock button {
+  min-width: 1.8em;
+  padding: 0 6px;
+}
+
+.sim-clock-value {
+  color: var(--fg);
 }
 
 .sim-speed {
@@ -1018,6 +1045,7 @@ button:disabled:hover {
   /* playback controls: one row across the top that scrolls sideways */
   .sim-controls {
     justify-content: flex-start;
+    flex-wrap: nowrap;
     gap: 6px;
     padding: 4px 6px;
     font-size: 0.85rem;

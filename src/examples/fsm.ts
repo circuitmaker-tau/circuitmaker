@@ -26,6 +26,9 @@ const clock = { halfPeriod: FSM_PERIOD / 2, startLevel: 0 as const };
  */
 export const BAMBA_INPUT: (0 | 1)[] = [0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0];
 
+/** Z of homework 9 for BAMBA_INPUT, from the solution (TC-F1). */
+export const BAMBA_Z: (0 | 1)[] = [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0];
+
 /**
  * WK9B (design): the Bamba machine with two T flip-flops. a = 00 no Bamba,
  * b = 01 one cycle, c = 10 two cycles, d = 11 three cycles. From the lecture:

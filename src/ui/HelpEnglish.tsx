@@ -133,8 +133,19 @@ export function HelpBodyEn() {
             a moment and check every value.
           </li>
           <li>
-            Any change to the structure (a component, a wire, a Tp) starts the run again from the
-            steady state. Clicking a switch does not.
+            <b>With delays / No delays:</b> with the box off, every component reacts at once (Tp =
+            0), to see first what the circuit computes, and then turn the delays on and see the
+            glitches. The components keep their Tp, and the demo of the hazard analysis always runs
+            with the delays.
+          </li>
+          <li>
+            <b>Clock period:</b> in a circuit with a clock, − and + make the clock period (T) shorter
+            and longer, with the frequency next to it when there is a time unit. A clock too fast for
+            the delays shows why the frequency has a limit.
+          </li>
+          <li>
+            Any change to the structure (a component, a wire, a Tp, the clock period) starts the run
+            again from the steady state. Clicking a switch does not.
           </li>
           <li>
             <b>Messages:</b> oscillation, the forbidden state of an SR flip-flop (S = R = 1) and a
@@ -282,6 +293,15 @@ export function HelpBodyEn() {
             twice: a loop), choose an input and an output and add an arrow, written x/z as in the
             course. &quot;Check&quot; says which arrow goes to the wrong state, which one has a
             wrong output, which is doubled and which are missing.
+          </li>
+          <li>
+            <b>Run a sequence:</b> type an input sequence, one digit per clock cycle, and see a table of
+            every cycle: the input, the state, and the output as read just before the rising clock
+            edge, and the whole output series in one line. In the examples the sequence of the
+            homework or the exam is already there, with the output series of the solution as
+            &quot;Expected&quot;, and a cycle that differs from it is marked in red. &quot;A D
+            flip-flop on the output&quot; shows what happens when the output is registered by a
+            flip-flop on the same clock: the output is clean, but arrives one cycle later.
           </li>
         </ul>
       </section>

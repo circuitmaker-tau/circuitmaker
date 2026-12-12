@@ -562,6 +562,66 @@
   background: rgba(255, 92, 92, 0.18);
 }
 
+.fsm-seq-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 8px 0;
+}
+
+.fsm-seq-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.fsm-seq-input {
+  min-width: 16em;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  padding: 4px 6px;
+}
+
+.fsm-seq-registered {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 8px;
+}
+
+.fsm-seq td {
+  font-family: var(--mono);
+  text-align: center;
+  min-width: 1.6em;
+}
+
+.fsm-seq th {
+  white-space: nowrap;
+  text-align: start;
+}
+
+.fsm-seq .fsm-seq-n,
+.fsm-seq-want td {
+  color: var(--muted);
+}
+
+.fsm-seq td.is-wrong {
+  color: var(--sig-0);
+  background: rgba(255, 92, 92, 0.18);
+  font-weight: 600;
+}
+
+.fsm-seq-series {
+  margin: 6px 0;
+}
+
 .fsm-board {
   display: flex;
   flex-wrap: wrap;

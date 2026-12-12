@@ -116,7 +116,7 @@ function ComponentFields({
   const own = component.type === 'BLOCK' ? blocks?.find((b) => b.name === component.props?.block) : undefined;
   const inside = own
     ? tr(
-        `${own.name}: ${own.components.filter((c) => c.type !== 'INPUT' && c.type !== 'OUTPUT').length} רכיבים, עם הכניסות ${own.inputs.join(', ')} והיציאות ${own.outputs.join(', ')}. לכל רכיב בפנים ה-Tp שלו.`,
+        `${own.name}: ${own.components.filter((c) => c.type !== 'INPUT' && c.type !== 'OUTPUT').length} רכיבים, עם הכניסות ${own.inputs.join(', ')} והמוצאים ${own.outputs.join(', ')}. לכל רכיב בפנים ה-Tp שלו.`,
         `${own.name}: ${own.components.filter((c) => c.type !== 'INPUT' && c.type !== 'OUTPUT').length} components, with the inputs ${own.inputs.join(', ')} and the outputs ${own.outputs.join(', ')}. Every part inside has its own Tp.`,
       )
     : expansionSummary(component);
@@ -429,7 +429,7 @@ function SaveAsBlock({ selection }: { selection: string[] }) {
       <p className="field-title">{tr('שמירה כבלוק', 'Save as block')}</p>
       <p className="hint">
         {tr(
-          'המתגים שבבחירה יהיו הכניסות של הבלוק והנורות יהיו היציאות שלו, לפי הסדר מלמעלה למטה.',
+          'המתגים שבבחירה יהיו הכניסות של הבלוק והנורות יהיו המוצאים שלו, לפי הסדר מלמעלה למטה.',
           'The selected switches become the inputs of the block and the lamps its outputs, from top to bottom.',
         )}
       </p>

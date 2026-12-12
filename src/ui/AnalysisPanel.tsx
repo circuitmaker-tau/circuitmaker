@@ -46,7 +46,7 @@ export function AnalysisPanel() {
   if (!lamp) {
     return (
       <p className="hint analysis-empty">
-        {tr('מחברים נורה ליציאה שרוצים לנתח, והניתוח יופיע כאן.', 'Connect a lamp to the output you want to analyse, and the analysis will show here.')}
+        {tr('מחברים נורה למוצא שרוצים לנתח, והניתוח יופיע כאן.', 'Connect a lamp to the output you want to analyse, and the analysis will show here.')}
       </p>
     );
   }
@@ -78,6 +78,8 @@ export function AnalysisPanel() {
   const demo = (from: number, k: number) => {
     const { updateComponent } = useCircuitStore.getState();
     clearHighlight();
+    // the glitch exists only with the delays, so the demo always runs with them
+    useSimStore.setState({ delays: true });
     useSimStore
       .getState()
       .prepareDemo({ net: `${vars[k]}:out`, value: bitOf(from, k, n) ? 0 : 1, at: 10 });
@@ -137,7 +139,7 @@ export function AnalysisPanel() {
     <div className="analysis" dir={textDir()}>
       <div className="analysis-side">
         <label className="analysis-output">
-          {tr('יציאה', 'Output')}
+          {tr('מוצא', 'Output')}
           <select value={lamp.id} onChange={(e) => setOutput(e.target.value)}>
             {lamps.map((l) => (
               <option key={l.id} value={l.id}>
@@ -212,7 +214,7 @@ export function AnalysisPanel() {
                   {/* the explanation in four short steps (usability test: "the hazard explanations are not clear enough") */}
                   <ol className="finding-steps">
                     <li>
-                      {tr('לפני השינוי ואחריו היציאה צריכה להיות ', 'Before and after the change the output should be ')}
+                      {tr('לפני השינוי ואחריו המוצא צריך להיות ', 'Before and after the change the output should be ')}
                       <b>{sop ? 1 : 0}</b>
                       {tr(' (התאים ', ' (cells ')}
                       {h.minterms[0]}
@@ -233,14 +235,14 @@ export function AnalysisPanel() {
                         `${vars[h.variable]} and ${vars[h.variable]}' do not switch at the same moment (the inverter adds a Tp), so for a moment `,
                       )}
                       {sop
-                        ? tr('שני המונחים 0, והיציאה יורדת ל-0: ריצוד.', 'both terms are 0, and the output drops to 0: a glitch.')
-                        : tr('שני המונחים 1, והיציאה קופצת ל-1: ריצוד.', 'both terms are 1, and the output jumps to 1: a glitch.')}
+                        ? tr('שני המונחים 0, והמוצא יורד ל-0: ריצוד.', 'both terms are 0, and the output drops to 0: a glitch.')
+                        : tr('שני המונחים 1, והמוצא קופץ ל-1: ריצוד.', 'both terms are 1, and the output jumps to 1: a glitch.')}
                     </li>
                     <li>
                       {tr('התיקון: מונח הקונצנזוס ', 'The fix: the consensus term ')}
                       <bdi className="term">{termText(h.consensus)}</bdi>
                       {tr(
-                        ', שמכסה את שני התאים ומחזיק את היציאה בזמן המעבר.',
+                        ', שמכסה את שני התאים ומחזיק את המוצא בזמן המעבר.',
                         ', which covers both cells and holds the output during the change.',
                       )}
                     </li>
@@ -264,7 +266,7 @@ export function AnalysisPanel() {
           {simulated.length === 0 && (
             <p className="ok">
               {tr(
-                'אף שינוי של כניסה אחת לא גורם ליציאה לזוז יותר מפעם אחת.',
+                'אף שינוי של כניסה אחת לא גורם למוצא לזוז יותר מפעם אחת.',
                 'No change of a single input makes the output move more than once.',
               )}{' '}
               {analytic?.hazards.length
@@ -292,11 +294,11 @@ export function AnalysisPanel() {
                 <bdi>{fixedOthers(vars, h.from, h.variable)}</bdi>.{' '}
                 {h.kind === 'dynamic'
                   ? tr(
-                      `היציאה משתנה ${h.transitions.length} פעמים במקום פעם אחת.`,
+                      `המוצא משתנה ${h.transitions.length} פעמים במקום פעם אחת.`,
                       `The output changes ${h.transitions.length} times instead of once.`,
                     )
                   : tr(
-                      `היציאה צריכה להישאר ${table[h.from]}, אבל משתנה ${h.transitions.length} פעמים.`,
+                      `המוצא צריך להישאר ${table[h.from]}, אבל משתנה ${h.transitions.length} פעמים.`,
                       `The output should stay ${table[h.from]}, but changes ${h.transitions.length} times.`,
                     )}
                 {h.glitches.map((g, j) => (
@@ -311,7 +313,7 @@ export function AnalysisPanel() {
               </p>
               {races[i] && (
                 <p className="hint">
-                  {tr('הנתיבים שמתחרים:', 'The racing paths:')} {pathText(i)}
+                  {tr('המסלולים שמתחרים:', 'The racing paths:')} {pathText(i)}
                 </p>
               )}
               <div className="finding-actions">

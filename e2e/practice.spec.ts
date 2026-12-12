@@ -12,18 +12,19 @@ test('practice: draw the timing diagram of exam 2026A 2D, check it, see the answ
   await button(page, 'בדיקה').click();
   await expect(page.locator('.practice-status')).toContainText('0 מתוך 3');
 
-  // draw Q0 right: it toggles at every rising edge (t = 1, 3, 5, …), cells of 0.5
+  // draw Q0 right: it toggles at every rising edge (t = 1, 3, 5, …), cells of 0.5.
+  // Each cell is clicked by its place inside the drawing, so the click lands on it
+  // whatever the layout around it (a fixed-pixel drag missed it in WebKit).
   const svg = page.locator('.practice-svg');
   const box = (await svg.boundingBox())!;
   const cells = 32;
   const cellW = (box.width - 24) / cells;
-  const y = box.y + 22 + 1 * 34 + 17; // second row: ff.Q
+  const y = 22 + 1 * 34 + 17; // second row: ff.Q
   for (let start = 2; start < cells; start += 8) {
     // high from t = 1 to t = 3: cells start..start+3
-    await page.mouse.move(box.x + 12 + cellW * (start + 0.5), y);
-    await page.mouse.down();
-    await page.mouse.move(box.x + 12 + cellW * (start + 3.5), y, { steps: 4 });
-    await page.mouse.up();
+    for (let k = start; k < start + 4; k++) {
+      await svg.click({ position: { x: 12 + cellW * (k + 0.5), y } });
+    }
   }
   await button(page, 'בדיקה').click();
   await expect(page.locator('.practice-status')).toContainText('1 מתוך 3');

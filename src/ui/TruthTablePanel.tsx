@@ -44,7 +44,7 @@ function compute(circuit: Circuit): Table | string {
   const vars = variablesOf(circuit).map((v) => v.id);
   const n = vars.length;
   const lamps = circuit.components.filter((c) => c.type === 'OUTPUT');
-  if (lamps.length === 0) return tr('מחברים נורה ליציאה, והטבלה תופיע כאן.', 'Connect a lamp to an output, and the table will show here.');
+  if (lamps.length === 0) return tr('מחברים נורה למוצא, והטבלה תופיע כאן.', 'Connect a lamp to an output, and the table will show here.');
   return {
     vars,
     lamps: lamps.map((lamp) => {
@@ -161,7 +161,7 @@ export function TruthTablePanel() {
             ) : (
               <p className="hint">
                 {tr(
-                  'בחלק מהשורות היציאה X (למשל כניסה לא מחוברת), ולכן אין לה ביטוי.',
+                  'בחלק מהשורות המוצא X (למשל כניסה לא מחוברת), ולכן אין לו ביטוי.',
                   'In some rows the output is X (an input not connected, say), so it has no expression.',
                 )}
               </p>

@@ -377,7 +377,7 @@ export const useCircuitStore = create<CircuitState>()((set, get) => {
       remember();
       set({
         circuit: { ...circuit, blocks: [...(circuit.blocks ?? []), r.block] },
-        message: tr(`הבלוק ${r.block.name} נשמר, עם הכניסות ${r.block.inputs.join(', ')} והיציאות ${r.block.outputs.join(', ')}. הוא מופיע בסרגל הרכיבים, ב״הבלוקים שלי״.`, `The block ${r.block.name} was saved, with the inputs ${r.block.inputs.join(', ')} and the outputs ${r.block.outputs.join(', ')}. It is in the component library, under "My blocks".`),
+        message: tr(`הבלוק ${r.block.name} נשמר, עם הכניסות ${r.block.inputs.join(', ')} והמוצאים ${r.block.outputs.join(', ')}. הוא מופיע בסרגל הרכיבים, ב״הבלוקים שלי״.`, `The block ${r.block.name} was saved, with the inputs ${r.block.inputs.join(', ')} and the outputs ${r.block.outputs.join(', ')}. It is in the component library, under "My blocks".`),
       });
       return null;
     },

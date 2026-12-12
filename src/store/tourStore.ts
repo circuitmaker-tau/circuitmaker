@@ -25,7 +25,7 @@ export const TOUR_STEPS = [
     },
     get text() {
       return tr(
-        'גוררים רכיב לקנבס, או לוחצים עליו. יש שערים, רכיבים צירופיים ורכיבים עקיבים.',
+        'גוררים רכיב לקנבס, או לוחצים עליו. יש שערים, רכיבים צירופיים ורכיבים סדרתיים.',
         'Drag a component onto the canvas, or click it. There are gates, combinational and sequential components.',
       );
     },
@@ -37,7 +37,7 @@ export const TOUR_STEPS = [
     },
     get text() {
       return tr(
-        'מחווטים מיציאה (ימין) לכניסה (שמאל). לחיצה על מתג משנה אותו ומתחילה הרצה. 1 ירוק, 0 אדום, X כתום.',
+        'מחווטים ממוצא (ימין) לכניסה (שמאל). לחיצה על מתג משנה אותו ומתחילה הרצה. 1 ירוק, 0 אדום, X כתום.',
         'Wire from an output (right) to an input (left). Clicking a switch flips it and starts a run. 1 is green, 0 red, X orange.',
       );
     },
@@ -49,7 +49,7 @@ export const TOUR_STEPS = [
     },
     get text() {
       return tr(
-        'עצירה, צעד לשינוי הבא, דלג לסוף, מחזור שעון ומהירות. בזמן ה-Tp מתמלא פס בתוך הרכיב, ורק אז היציאה מתחלפת.',
+        'עצירה, צעד לשינוי הבא, דלג לסוף, מחזור שעון ומהירות. בזמן ה-Tp מתמלא פס בתוך הרכיב, ורק אז המוצא מתחלף.',
         'Pause, step to the next change, skip to the end, one clock cycle, and speed. During the Tp a bar fills inside the component, and only then does the output change.',
       );
     },
