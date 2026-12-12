@@ -78,6 +78,8 @@ export function AnalysisPanel() {
   const demo = (from: number, k: number) => {
     const { updateComponent } = useCircuitStore.getState();
     clearHighlight();
+    // the glitch exists only with the delays, so the demo always runs with them
+    useSimStore.setState({ delays: true });
     useSimStore
       .getState()
       .prepareDemo({ net: `${vars[k]}:out`, value: bitOf(from, k, n) ? 0 : 1, at: 10 });

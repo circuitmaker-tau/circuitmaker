@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { bambaFsm, detector0101 } from '../examples/fsm';
-import { planeFsm, wk5Levels } from '../examples/exams';
-import { checkDiagram, code, fsmProblem, fsmTable, transitionsOf } from './fsmTable';
+import { BAMBA_INPUT, bambaFsm, detector0101 } from '../examples/fsm';
+import { PLANE_XL, PLANE_XR, PLANE_Z, planeFsm, wk5Levels } from '../examples/exams';
+import { checkDiagram, code, fsmProblem, fsmTable, initialState, runSequence, transitionsOf } from './fsmTable';
 
 const ns = (t: ReturnType<typeof fsmTable>) =>
   t.next.map((row) => row.map((s) => s.join('')));
@@ -82,5 +82,40 @@ describe('the state table of a machine', () => {
     expect(f.duplicate).toEqual([drawn.length - 1]);
     expect(f.done).toBe(false);
     expect(code(2, 2)).toBe('10');
+  });
+});
+
+describe('running the machine on a sequence (lecturer, 12.12)', () => {
+  const zOf = (circuit: typeof bambaFsm, xs: (0 | 1)[], registered = false) => {
+    const t = fsmTable(circuit);
+    return runSequence(t, initialState(circuit, t), xs, registered)
+      .map((s) => s.output)
+      .join('');
+  };
+
+  it('the bamba machine gives the series of homework 9 (TC-F1)', () => {
+    expect(zOf(bambaFsm, BAMBA_INPUT)).toBe('0000010000010000000');
+  });
+
+  it('the 0101 detector (TC-F2)', () => {
+    expect(zOf(detector0101, [0, 1, 0, 1])).toBe('0001');
+    expect(zOf(detector0101, [1, 1, 0, 1, 0, 1])).toBe('000001');
+  });
+
+  it('the airplane machine gives the output series of exam 2026A, with two inputs', () => {
+    const xs = PLANE_XL.map((l, i) => l * 2 + PLANE_XR[i]);
+    const t = fsmTable(planeFsm);
+    const z = runSequence(t, initialState(planeFsm, t), xs).map((s) => s.output).join('');
+    expect(z).toBe(PLANE_Z.join(''));
+  });
+
+  it('a D flip-flop on the output gives the same series one cycle later', () => {
+    expect(zOf(bambaFsm, BAMBA_INPUT, true)).toBe('0' + '0000010000010000000'.slice(0, -1));
+  });
+
+  it('states follow the lecture: a -> b -> c -> a after a bamba of 2', () => {
+    const t = fsmTable(bambaFsm);
+    const states = runSequence(t, 0, [1, 1, 0, 0]).map((s) => code(s.state, 2));
+    expect(states).toEqual(['00', '01', '10', '00']);
   });
 });

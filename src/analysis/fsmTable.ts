@@ -157,3 +157,55 @@ export function checkDiagram(t: FsmTable, drawn: readonly Transition[]): Diagram
     .map(({ from, input }) => ({ from, input }));
   return { missing, wrong, duplicate, done: missing.length === 0 && wrong.length === 0 && duplicate.length === 0 };
 }
+
+/** One clock cycle of a run of the machine on an input sequence. */
+export interface SequenceStep {
+  /** The present state during the cycle (the code of the flip-flops), or -1 once it is unknown. */
+  state: number;
+  /** The input during the cycle (the code of the switches). */
+  input: number;
+  /** The output read just before the rising edge, one character per lamp (or X). */
+  output: string;
+  /** The state after the rising edge, or -1. */
+  next: number;
+}
+
+/**
+ * Run the machine on an input sequence, one input per clock cycle, as in the
+ * homework and the exams (the lecturer's review, 12.12: see the whole output
+ * series, not one value at a time). In every cycle the output is the one read
+ * just before the rising edge, from the present state and the input, and the
+ * edge moves the machine to the next state, all from the state table.
+ *
+ * With `registered`, a D flip-flop on the same clock sits after each output
+ * (an implementation practice, not taught in the course): the output is clean
+ * and in step with the clock, but arrives one cycle later, starting from 0.
+ */
+export function runSequence(
+  t: FsmTable,
+  initial: number,
+  inputs: readonly number[],
+  registered = false,
+): SequenceStep[] {
+  const width = t.outputs.length;
+  const steps: SequenceStep[] = [];
+  let state = initial;
+  for (const input of inputs) {
+    if (state < 0) {
+      steps.push({ state: -1, input, output: 'X'.repeat(width), next: -1 });
+      continue;
+    }
+    const ns = t.next[state][input];
+    const next = ns.every((v) => v !== 'X') ? parseInt(ns.join(''), 2) : -1;
+    steps.push({ state, input, output: t.out[state][input].join(''), next });
+    state = next;
+  }
+  if (!registered) return steps;
+  return steps.map((s, i) => ({ ...s, output: i === 0 ? '0'.repeat(width) : steps[i - 1].output }));
+}
+
+/** The machine's starting state, from the initial value of every flip-flop (0 unless set); -1 if one is X. */
+export function initialState(circuit: Circuit, t: FsmTable): number {
+  const bits = t.flipFlops.map((id) => circuit.components.find((c) => c.id === id)?.props?.init ?? 0);
+  return bits.some((b) => b !== 0 && b !== 1) ? -1 : parseInt(bits.join('') || '0', 2);
+}
